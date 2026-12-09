@@ -99,9 +99,9 @@ p { margin: 0; }
 .btn {
   --b-bg: var(--panel-2); --b-fg: var(--text); --b-sh: rgba(0,0,0,.35); --b-hi: rgba(255,255,255,.12);
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  font-family: var(--f-pixel); font-size: 12px; line-height: 1.4; letter-spacing: .02em;
+  font-family: var(--f-head); font-size: 26px; line-height: 1; letter-spacing: .02em;
   color: var(--b-fg); background: var(--b-bg); text-decoration: none; cursor: pointer;
-  padding: 14px 20px; margin: var(--u); border: 0;
+  padding: 12px 22px 14px; margin: var(--u); border: 0;
   box-shadow:
     0 calc(var(--u) * -1) 0 0 var(--line), 0 var(--u) 0 0 var(--line),
     calc(var(--u) * -1) 0 0 0 var(--line), var(--u) 0 0 0 var(--line),
@@ -117,7 +117,7 @@ p { margin: 0; }
 .btn[disabled] { opacity: .55; cursor: progress; transform: none; }
 .btn--yellow { --b-bg: var(--c-yellow); --b-fg: var(--c-ink); --b-sh: var(--c-orange); --b-hi: #fff3c9; }
 .btn--ghost { --b-bg: var(--c-dusk); --b-fg: var(--c-white); }
-.btn--sm { font-size: 10px; padding: 10px 14px; }
+.btn--sm { font-size: 22px; padding: 8px 14px; }
 
 /* ---------- nawigacja ---------- */
 .nav {
@@ -171,7 +171,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 .bubble {
   --bd: var(--line);
   position: absolute; top: 6%; left: 0; max-width: 270px; z-index: 3;
-  background: var(--c-white); color: var(--c-ink); font-family: var(--f-pixel); font-size: 11px; line-height: 1.8; padding: 16px 18px;
+  background: var(--c-white); color: var(--c-ink); font-family: var(--f-head); font-size: 24px; line-height: 1.15; padding: 14px 18px;
 }
 .bubble::after { content: ""; position: absolute; left: 58%; bottom: -16px; width: 16px; height: 12px; background: var(--c-white);
   box-shadow: 4px 0 0 var(--line), -4px 0 0 var(--line), 0 4px 0 var(--line); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
@@ -188,10 +188,19 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 .svc__ico { width: 64px; height: 64px; }
 .svc h3 { font-family: var(--f-head); font-size: 36px; line-height: 1; color: var(--ac); }
 .svc p { color: var(--muted); }
-.svc ul { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 6px; }
-.svc li { padding-left: 22px; position: relative; font-size: 16px; }
-.svc li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 8px; height: 8px; background: var(--ac); }
-.svc__std { margin-top: auto !important; padding-top: 14px; border-top: 2px dashed rgba(255,255,255,.12); font-family: var(--f-pixel); font-size: 9px; letter-spacing: .05em; color: var(--c-silver) !important; line-height: 1.8; }
+.svc__std { padding: 7px 10px 8px; background: rgba(0,0,0,.25); font-family: var(--f-head); font-size: 20px; letter-spacing: .02em; color: var(--c-silver) !important; line-height: 1.1; }
+.svc__lbl { margin-top: 4px; font-weight: 700; font-size: 15px; color: var(--text) !important; }
+.svc__top { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+.svc__top li { display: grid; grid-template-columns: 58px 1fr; align-items: baseline; gap: 10px; font-size: 15px; line-height: 1.35; }
+.svc__top code { font-family: var(--f-head); font-size: 19px; line-height: 1; color: var(--ac); }
+.svc:not(.is-open) .svc__top .more { display: none; }
+.svc.is-open .svc__top .more { animation: pop .18s steps(3); }
+@keyframes pop { from { opacity: 0; transform: translateY(-4px); } }
+.svc { cursor: pointer; }
+.svc__more { margin-top: auto; align-self: flex-start; font-family: var(--f-head); font-size: 22px; line-height: 1; color: var(--ac); background: none; border: 0; padding: 12px 0 0; cursor: pointer; }
+.svc__more:hover { text-decoration: underline; text-underline-offset: 4px; }
+.svc.is-open .svc__more span { display: inline-block; transform: rotate(180deg); }
+.svc__note { margin-top: 26px; }
 
 /* ---------- proces ---------- */
 .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; position: relative; }
@@ -227,7 +236,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 .ci__row:hover { background: rgba(255,255,255,.04); }
 .ci__row:focus-visible { outline: 3px solid var(--c-yellow); outline-offset: -3px; }
 .ci__sev { font-family: var(--f-pixel); font-size: 13px; text-align: center; padding: 10px 0; color: var(--c-ink); line-height: 1.2; }
-.ci__sev small { display: block; font-size: 7px; margin-top: 4px; letter-spacing: .05em; }
+.ci__sev small { display: block; font-family: var(--f-head); font-size: 15px; margin-top: 4px; letter-spacing: .02em; }
 .sev--CRITICAL { background: #ff5b6e; } .sev--HIGH { background: var(--c-orange); } .sev--MEDIUM { background: var(--c-yellow); }
 .sev--LOW { background: var(--c-sky); } .sev--UNKNOWN { background: var(--c-silver); }
 .ci__main { min-width: 0; display: block; }
@@ -400,7 +409,7 @@ legend small { display: block; font-family: var(--f-body); font-size: 15px; colo
 .foot__brand { display: flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--f-pixel); font-size: 13px; }
 .foot .muted { color: #a4d4cc; }
 
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 100; background: var(--c-yellow); color: var(--c-ink); font-family: var(--f-pixel); font-size: 11px; padding: 14px 18px; line-height: 1.6; box-shadow: 0 -4px 0 var(--line), 0 4px 0 var(--line), -4px 0 0 var(--line), 4px 0 0 var(--line); }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 100; background: var(--c-yellow); color: var(--c-ink); font-family: var(--f-head); font-size: 24px; padding: 12px 18px; line-height: 1.2; box-shadow: 0 -4px 0 var(--line), 0 4px 0 var(--line), -4px 0 0 var(--line), 4px 0 0 var(--line); }
 
 /* ---------- podstrony ---------- */
 .doc { max-width: 780px; padding: 60px 20px 0; }
@@ -432,7 +441,7 @@ legend small { display: block; font-family: var(--f-body); font-size: 15px; colo
   .nav__links a:not(.btn) { padding: 8px 0; }
   .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 36px; gap: 20px; }
   .hero__art { min-height: 0; padding-top: 12px; }
-  .bubble { position: relative; top: auto; left: auto; margin-bottom: 18px; font-size: 10px; }
+  .bubble { position: relative; top: auto; left: auto; margin-bottom: 18px; font-size: 22px; }
   .sprite { width: 150px; }
   .platform { width: 230px; height: 36px; }
   .section { padding-top: 72px; }

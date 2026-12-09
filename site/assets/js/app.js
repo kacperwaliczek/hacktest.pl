@@ -1,4 +1,4 @@
-// hacktest.pl — główny moduł
+// hacktest.pl: główny moduł
 import { $, $$ } from './util.js';
 import { initFeed } from './feed.js';
 import { initContent } from './content.js';
@@ -65,12 +65,30 @@ function konami() {
   document.addEventListener('keydown', e => {
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     i = k === seq[i] ? i + 1 : (k === seq[0] ? 1 : 0);
-    if (i === seq.length) { i = 0; toast('+30 LIVES · ale do testów i tak potrzebna jest umowa ;)'); }
+    if (i === seq.length) { i = 0; toast('+30 LIVES'); }
+  });
+}
+
+// Kafelki usług: kliknięcie rozwija pełną listę OWASP Top 10
+function tiles() {
+  $$('.svc').forEach(card => {
+    const btn = $('.svc__more', card);
+    const label = btn.firstChild;
+    const toggle = () => {
+      const open = card.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Zwiń listę ' : 'Pełna lista Top 10 ';
+    };
+    card.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      if (window.getSelection && String(window.getSelection()).length) return; // zaznaczanie tekstu
+      toggle();
+    });
   });
 }
 
 async function init() {
-  nav(); konami();
+  nav(); konami(); tiles();
   const contentP = loadContent();
   initFeed();
   const content = await contentP;

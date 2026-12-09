@@ -6,7 +6,7 @@ import { merge, normNvd, normGhsa, nvdQueries, applyEpss, URLS } from './feed-co
 
 const STALE_MS = 12 * 3600 * 1000;
 const PAGE = 6;
-const SEV_PL = { CRITICAL: 'KRYT.', HIGH: 'WYSOKA', MEDIUM: 'ŚRED.', LOW: 'NISKA', UNKNOWN: '' };
+const SEV_PL = { CRITICAL: 'KRYT.', HIGH: 'WYSOKA', MEDIUM: 'ŚREDNIA', LOW: 'NISKA', UNKNOWN: '' };
 const st = { items: [], filter: 'kev', shown: PAGE, open: new Set(), generated: null, live: false };
 
 async function getJson(url, timeout = 15000, headers) {

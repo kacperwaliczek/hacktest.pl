@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self' https://api.github.com https://services.nvd.nist.gov https://api.first.org https://api.web3forms.com; base-uri 'self'; form-action 'self' https://api.web3forms.com mailto:; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Kacper Waliczek — testy penetracyjne | hacktest.pl</title>
-<meta name="description" content="Testy penetracyjne aplikacji webowych, mobilnych (iOS, Android), systemów AI/LLM, API i infrastruktury. Kacper Waliczek — pentester.">
+<title>Kacper Waliczek · Testy penetracyjne · hacktest.pl</title>
+<meta name="description" content="Testy penetracyjne aplikacji webowych, mobilnych (iOS, Android), systemów AI/LLM, API i infrastruktury zgodnie z metodykami OWASP. Raporty PL/EN. Kacper Waliczek, pentester.">
 <meta name="theme-color" content="#1a1c2c">
 <link rel="canonical" href="https://hacktest.pl/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hacktest.pl/">
-<meta property="og:title" content="Kacper Waliczek — testy penetracyjne">
+<meta property="og:title" content="Kacper Waliczek · Testy penetracyjne">
 <meta property="og:description" content="Web · iOS · Android · AI/LLM · API · Infrastruktura. Znajdę podatności, zanim zrobi to ktoś inny.">
 <meta property="og:image" content="https://hacktest.pl/assets/img/og.png">
 <meta property="og:locale" content="pl_PL">
@@ -21,7 +21,7 @@
 <link rel="preload" href="assets/fonts/jersey-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"hacktest.pl — Kacper Waliczek","url":"https://hacktest.pl/","email":"k.waliczek@hacktest.pl","founder":{"@type":"Person","name":"Kacper Waliczek","sameAs":["https://github.com/kacperwaliczek","https://www.linkedin.com/in/kwaliczek/"]},"areaServed":"PL","serviceType":["Testy penetracyjne aplikacji webowych","Testy bezpieczeństwa aplikacji mobilnych","Testy bezpieczeństwa API","Testy bezpieczeństwa AI/LLM","Testy penetracyjne infrastruktury"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"hacktest.pl · Kacper Waliczek","url":"https://hacktest.pl/","email":"k.waliczek@hacktest.pl","founder":{"@type":"Person","name":"Kacper Waliczek","sameAs":["https://github.com/kacperwaliczek","https://www.linkedin.com/in/kwaliczek/"]},"areaServed":"PL","serviceType":["Testy penetracyjne aplikacji webowych","Testy bezpieczeństwa aplikacji mobilnych","Testy bezpieczeństwa API","Testy bezpieczeństwa AI/LLM","Testy penetracyjne infrastruktury"]}
 </script>
 <script src="assets/js/app.js" type="module"></script>
 </head>
@@ -31,7 +31,7 @@
 
 <header class="nav" id="top">
   <div class="nav__in">
-    <a class="logo" href="#main" aria-label="hacktest.pl — początek strony">
+    <a class="logo" href="#main" aria-label="hacktest.pl, początek strony">
       <img src="assets/img/logo.svg" alt="" width="28" height="28">
       <span>HACKTEST</span>
     </a>
@@ -54,12 +54,12 @@
   <!-- ===================== HERO ===================== -->
   <section class="hero">
     <div class="hero__text">
-      <p class="tag"><span class="blink" aria-hidden="true">▶</span> PLAYER 1</p>
+      <p class="tag"><span class="blink" aria-hidden="true">▶</span> PENTESTER</p>
       <h1 class="hero__h1">
         <span class="hero__name">Kacper Waliczek</span>
         <span class="hero__role">Testy penetracyjne</span>
       </h1>
-      <p class="hero__lead">Sprawdzam aplikacje i systemy tak, jak zrobiłby to atakujący — ale zamiast szkód zostawiam raport z&nbsp;konkretnymi poprawkami.</p>
+      <p class="hero__lead">Pentester z doświadczeniem w testach penetracyjnych aplikacji webowych i mobilnych, systemów AI, API oraz infrastruktury. Testy realizuję zgodnie z metodykami OWASP, a ich wynikiem jest raport w języku polskim lub angielskim z opisem podatności, oceną ryzyka i rekomendacjami naprawczymi. Po teście wspieram zespół w usuwaniu podatności i weryfikuję wdrożone poprawki.</p>
       <ul class="hero__chips" aria-label="Zakres usług">
         <li>Web</li><li>iOS</li><li>Android</li><li>AI / LLM</li><li>API</li><li>Infrastruktura</li>
       </ul>
@@ -69,7 +69,7 @@
       </div>
     </div>
     <div class="hero__art" aria-hidden="true">
-      <div class="bubble px">Znajdę bugi, zanim znajdzie je ktoś inny.<span class="bubble__cursor">▌</span></div>
+      <div class="bubble px">Testy penetracyjne zgodne z metodyką OWASP<span class="bubble__cursor">▌</span></div>
       <img class="sprite" src="assets/img/hero.svg" alt="" width="264" height="264">
       <div class="platform"></div>
     </div>
@@ -80,96 +80,151 @@
     <header class="section__head">
       <p class="stage">STAGE 01</p>
       <h2 id="uslugi-h">Usługi</h2>
-      <p class="section__lead">Testy manualne według uznanych metodyk. Każdy kończy się raportem z dowodami, oceną ryzyka i rekomendacjami — oraz retestem po poprawkach.</p>
+      <p class="section__lead">Testy realizuję manualnie, ze wsparciem narzędzi automatycznych, zgodnie z metodykami OWASP. Każda podatność jest udokumentowana dowodem wykorzystania (PoC), oceniona w skali CVSS i opisana z rekomendacją naprawczą. Po wdrożeniu poprawek wykonuję retest.</p>
     </header>
 
     <div class="grid grid--3">
       <article class="card px svc" data-accent="blue">
         <img class="svc__ico" src="assets/img/ico-web.svg" alt="" width="64" height="64">
         <h3>Aplikacje webowe</h3>
-        <p>Portale, sklepy, SaaS i panele administracyjne — z naciskiem na logikę biznesową.</p>
-        <ul>
-          <li>Autoryzacja, IDOR, eskalacja uprawnień</li>
-          <li>Injection, XSS, SSRF</li>
-          <li>Sesje, OAuth / SSO, JWT</li>
-        </ul>
-        <p class="svc__std">OWASP WSTG · ASVS</p>
+        <p>Portale, sklepy internetowe, systemy SaaS i panele administracyjne, z naciskiem na kontrolę dostępu i logikę biznesową.</p>
+        <p class="svc__std">OWASP WSTG · ASVS · Top 10:2025</p>
+        <p class="svc__lbl">Sprawdzam m.in.:</p>
+        <ol class="svc__top">
+          <li><code>A01</code>Broken Access Control</li>
+          <li><code>A02</code>Security Misconfiguration</li>
+          <li><code>A03</code>Software Supply Chain Failures</li>
+          <li><code>A04</code>Cryptographic Failures</li>
+          <li><code>A05</code>Injection</li>
+          <li class="more"><code>A06</code>Insecure Design</li>
+          <li class="more"><code>A07</code>Authentication Failures</li>
+          <li class="more"><code>A08</code>Software or Data Integrity Failures</li>
+          <li class="more"><code>A09</code>Security Logging &amp; Alerting Failures</li>
+          <li class="more"><code>A10</code>Mishandling of Exceptional Conditions</li>
+        </ol>
+        <button class="svc__more" type="button" aria-expanded="false">Pełna lista Top 10 <span aria-hidden="true">▾</span></button>
       </article>
 
       <article class="card px svc" data-accent="cyan">
         <img class="svc__ico" src="assets/img/ico-ios.svg" alt="" width="64" height="64">
         <h3>Aplikacje iOS</h3>
-        <p>Analiza statyczna i dynamiczna aplikacji oraz komunikacji z backendem.</p>
-        <ul>
-          <li>Przechowywanie danych, Keychain</li>
-          <li>Pinning i bezpieczeństwo transportu</li>
-          <li>Deep linki, WebView, anti-tamper</li>
-        </ul>
-        <p class="svc__std">OWASP MASVS · MASTG</p>
+        <p>Analiza statyczna i dynamiczna aplikacji (IPA) na urządzeniach fizycznych oraz weryfikacja komunikacji z backendem.</p>
+        <p class="svc__std">OWASP MASTG · MASVS · Mobile Top 10:2024</p>
+        <p class="svc__lbl">Sprawdzam m.in.:</p>
+        <ol class="svc__top">
+          <li><code>M1</code>Improper Credential Usage</li>
+          <li><code>M2</code>Inadequate Supply Chain Security</li>
+          <li><code>M3</code>Insecure Authentication / Authorization</li>
+          <li><code>M4</code>Insufficient Input / Output Validation</li>
+          <li><code>M5</code>Insecure Communication</li>
+          <li class="more"><code>M6</code>Inadequate Privacy Controls</li>
+          <li class="more"><code>M7</code>Insufficient Binary Protections</li>
+          <li class="more"><code>M8</code>Security Misconfiguration</li>
+          <li class="more"><code>M9</code>Insecure Data Storage</li>
+          <li class="more"><code>M10</code>Insufficient Cryptography</li>
+        </ol>
+        <button class="svc__more" type="button" aria-expanded="false">Pełna lista Top 10 <span aria-hidden="true">▾</span></button>
       </article>
 
       <article class="card px svc" data-accent="lime">
         <img class="svc__ico" src="assets/img/ico-android.svg" alt="" width="64" height="64">
         <h3>Aplikacje Android</h3>
-        <p>Dekompilacja, analiza komponentów i testy runtime na urządzeniach.</p>
-        <ul>
-          <li>Komponenty eksportowane, intenty</li>
-          <li>Sekrety w kodzie, kryptografia</li>
-          <li>Root detection, pinning, obfuskacja</li>
-        </ul>
-        <p class="svc__std">OWASP MASVS · MASTG</p>
+        <p>Dekompilacja APK/AAB, analiza komponentów aplikacji i testy w czasie działania na urządzeniach z rootem oraz emulatorach.</p>
+        <p class="svc__std">OWASP MASTG · MASVS · Mobile Top 10:2024</p>
+        <p class="svc__lbl">Sprawdzam m.in.:</p>
+        <ol class="svc__top">
+          <li><code>M1</code>Improper Credential Usage</li>
+          <li><code>M2</code>Inadequate Supply Chain Security</li>
+          <li><code>M3</code>Insecure Authentication / Authorization</li>
+          <li><code>M4</code>Insufficient Input / Output Validation</li>
+          <li><code>M5</code>Insecure Communication</li>
+          <li class="more"><code>M6</code>Inadequate Privacy Controls</li>
+          <li class="more"><code>M7</code>Insufficient Binary Protections</li>
+          <li class="more"><code>M8</code>Security Misconfiguration</li>
+          <li class="more"><code>M9</code>Insecure Data Storage</li>
+          <li class="more"><code>M10</code>Insufficient Cryptography</li>
+        </ol>
+        <button class="svc__more" type="button" aria-expanded="false">Pełna lista Top 10 <span aria-hidden="true">▾</span></button>
       </article>
 
       <article class="card px svc" data-accent="purple">
         <img class="svc__ico" src="assets/img/ico-ai.svg" alt="" width="64" height="64">
         <h3>AI / LLM</h3>
-        <p>Chatboty, systemy RAG i agenci z dostępem do narzędzi.</p>
-        <ul>
-          <li>Prompt injection (bezpośredni i pośredni)</li>
-          <li>Wycieki danych i system promptu</li>
-          <li>Nadużycie narzędzi agenta</li>
-        </ul>
-        <p class="svc__std">OWASP Top 10 for LLM</p>
+        <p>Chatboty, systemy RAG i agenci z dostępem do narzędzi, danych oraz integracji zewnętrznych.</p>
+        <p class="svc__std">OWASP Top 10 for LLM Applications 2025</p>
+        <p class="svc__lbl">Sprawdzam m.in.:</p>
+        <ol class="svc__top">
+          <li><code>LLM01</code>Prompt Injection</li>
+          <li><code>LLM02</code>Sensitive Information Disclosure</li>
+          <li><code>LLM03</code>Supply Chain</li>
+          <li><code>LLM04</code>Data and Model Poisoning</li>
+          <li><code>LLM05</code>Improper Output Handling</li>
+          <li class="more"><code>LLM06</code>Excessive Agency</li>
+          <li class="more"><code>LLM07</code>System Prompt Leakage</li>
+          <li class="more"><code>LLM08</code>Vector and Embedding Weaknesses</li>
+          <li class="more"><code>LLM09</code>Misinformation</li>
+          <li class="more"><code>LLM10</code>Unbounded Consumption</li>
+        </ol>
+        <button class="svc__more" type="button" aria-expanded="false">Pełna lista Top 10 <span aria-hidden="true">▾</span></button>
       </article>
 
       <article class="card px svc" data-accent="orange">
         <img class="svc__ico" src="assets/img/ico-api.svg" alt="" width="64" height="64">
         <h3>API</h3>
-        <p>REST, GraphQL, gRPC — z dokumentacją lub w trybie black-box.</p>
-        <ul>
-          <li>BOLA / BFLA, mass assignment</li>
-          <li>Rate limiting, enumeracja</li>
-          <li>Tokeny, klucze, integracje B2B</li>
-        </ul>
-        <p class="svc__std">OWASP API Top 10</p>
+        <p>REST, GraphQL, gRPC i SOAP. Testy w oparciu o dokumentację (OpenAPI, Postman) lub w trybie black-box.</p>
+        <p class="svc__std">OWASP WSTG · API Security Top 10:2023</p>
+        <p class="svc__lbl">Sprawdzam m.in.:</p>
+        <ol class="svc__top">
+          <li><code>API1</code>Broken Object Level Authorization</li>
+          <li><code>API2</code>Broken Authentication</li>
+          <li><code>API3</code>Broken Object Property Level Authorization</li>
+          <li><code>API4</code>Unrestricted Resource Consumption</li>
+          <li><code>API5</code>Broken Function Level Authorization</li>
+          <li class="more"><code>API6</code>Unrestricted Access to Sensitive Business Flows</li>
+          <li class="more"><code>API7</code>Server Side Request Forgery</li>
+          <li class="more"><code>API8</code>Security Misconfiguration</li>
+          <li class="more"><code>API9</code>Improper Inventory Management</li>
+          <li class="more"><code>API10</code>Unsafe Consumption of APIs</li>
+        </ol>
+        <button class="svc__more" type="button" aria-expanded="false">Pełna lista Top 10 <span aria-hidden="true">▾</span></button>
       </article>
 
       <article class="card px svc" data-accent="yellow">
         <img class="svc__ico" src="assets/img/ico-infra.svg" alt="" width="64" height="64">
         <h3>Infrastruktura</h3>
-        <p>Testy zewnętrzne i wewnętrzne, Active Directory oraz chmura.</p>
-        <ul>
-          <li>Perymetr i usługi wystawione</li>
-          <li>Active Directory, ruch lateralny</li>
-          <li>AWS / Azure / GCP</li>
-        </ul>
-        <p class="svc__std">PTES · NIST SP 800-115</p>
+        <p>Testy zewnętrzne i wewnętrzne, Active Directory oraz środowiska chmurowe (AWS, Azure, GCP).</p>
+        <p class="svc__std">OWASP Infrastructure Top 10:2024 · PTES · NIST SP 800-115</p>
+        <p class="svc__lbl">Sprawdzam m.in.:</p>
+        <ol class="svc__top">
+          <li><code>ISR01</code>Outdated Software</li>
+          <li><code>ISR02</code>Insufficient Threat Detection</li>
+          <li><code>ISR03</code>Insecure Configurations</li>
+          <li><code>ISR04</code>Insecure Resource and User Management</li>
+          <li><code>ISR05</code>Insecure Use of Cryptography</li>
+          <li class="more"><code>ISR06</code>Insecure Network Access Management</li>
+          <li class="more"><code>ISR07</code>Insecure Authentication Methods and Default Credentials</li>
+          <li class="more"><code>ISR08</code>Information Leakage</li>
+          <li class="more"><code>ISR09</code>Insecure Access to Resources and Management Components</li>
+          <li class="more"><code>ISR10</code>Insufficient Asset Management and Documentation</li>
+        </ol>
+        <button class="svc__more" type="button" aria-expanded="false">Pełna lista Top 10 <span aria-hidden="true">▾</span></button>
       </article>
     </div>
+    <p class="svc__note muted small">Listy OWASP Top 10 wyznaczają minimalny zakres. Testy obejmują również logikę biznesową i scenariusze specyficzne dla danego systemu.</p>
   </section>
 
   <!-- ===================== PROCES ===================== -->
   <section id="proces" class="section" aria-labelledby="proces-h">
     <header class="section__head">
       <p class="stage">STAGE 02</p>
-      <h2 id="proces-h">Jak pracuję</h2>
+      <h2 id="proces-h">Przebieg testu</h2>
     </header>
     <ol class="steps">
-      <li class="steps__item"><span class="coin">1</span><h3>Zakres</h3><p>Krótka ankieta lub rozmowa. Ustalamy cele, zakres i termin.</p></li>
-      <li class="steps__item"><span class="coin">2</span><h3>Umowa i NDA</h3><p>Pisemna zgoda na test, okno testowe, kontakt awaryjny.</p></li>
-      <li class="steps__item"><span class="coin">3</span><h3>Testy</h3><p>Krytyczne znaleziska zgłaszam od razu, nie czekając na raport.</p></li>
-      <li class="steps__item"><span class="coin">4</span><h3>Raport</h3><p>Podsumowanie dla zarządu i szczegóły techniczne dla zespołu (PL/EN).</p></li>
-      <li class="steps__item"><span class="coin">5</span><h3>Retest</h3><p>Sprawdzam poprawki i wystawiam raport końcowy.</p></li>
+      <li class="steps__item"><span class="coin" aria-hidden="true">1</span><h3>Scoping</h3><p>Ustalenie zakresu i wyłączeń, celów testu, podejścia (black, grey lub white-box), środowiska oraz harmonogramu.</p></li>
+      <li class="steps__item"><span class="coin" aria-hidden="true">2</span><h3>Formalności</h3><p>Umowa, NDA i pisemna autoryzacja testu. Okno testowe, kontakty techniczne i procedura eskalacji.</p></li>
+      <li class="steps__item"><span class="coin" aria-hidden="true">3</span><h3>Testy</h3><p>Rekonesans, analiza i eksploitacja zgodnie z metodyką OWASP. Podatności krytyczne zgłaszam natychmiast, bez czekania na raport.</p></li>
+      <li class="steps__item"><span class="coin" aria-hidden="true">4</span><h3>Raport</h3><p>Raport PL lub EN: podsumowanie zarządcze, opis podatności z PoC, ocena CVSS i rekomendacje. Omówienie wyników z zespołem.</p></li>
+      <li class="steps__item"><span class="coin" aria-hidden="true">5</span><h3>Retest</h3><p>Weryfikacja wdrożonych poprawek i raport końcowy z aktualnym statusem każdej podatności.</p></li>
     </ol>
   </section>
 
@@ -177,8 +232,8 @@
   <section id="cve" class="section" aria-labelledby="cve-h">
     <header class="section__head">
       <p class="stage">STAGE 03</p>
-      <h2 id="cve-h">Świeże podatności</h2>
-      <p class="section__lead">Aktualizowane automatycznie z <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV</a>, <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">NVD</a> i <a href="https://github.com/advisories" target="_blank" rel="noopener">GitHub Advisory</a>.</p>
+      <h2 id="cve-h">Najnowsze znane podatności</h2>
+      <p class="section__lead">Sprawdź, czy któraś z nich nie dotyczy Twojej aplikacji lub infrastruktury. Dane z <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV</a>, <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">NVD</a> i <a href="https://github.com/advisories" target="_blank" rel="noopener">GitHub Advisory</a>, aktualizowane automatycznie co 3 godziny.</p>
     </header>
 
     <div class="cve px">
@@ -298,10 +353,10 @@
               <div class="row row--2">
                 <label class="field"><span>Wielkość aplikacji</span>
                   <select name="web_size">
-                    <option value="S">Mała — do ~15 ekranów</option>
-                    <option value="M" selected>Średnia — ~15–50 ekranów</option>
-                    <option value="L">Duża — ~50–150 ekranów</option>
-                    <option value="XL">Bardzo duża — 150+</option>
+                    <option value="S">Mała (do ~15 ekranów)</option>
+                    <option value="M" selected>Średnia (~15–50 ekranów)</option>
+                    <option value="L">Duża (~50–150 ekranów)</option>
+                    <option value="XL">Bardzo duża (150+ ekranów)</option>
                   </select></label>
                 <label class="field"><span>Role użytkowników</span>
                   <select name="web_roles">
@@ -317,9 +372,9 @@
               <div class="row row--2">
                 <label class="field"><span>Wielkość aplikacji</span>
                   <select name="mobile_size">
-                    <option value="S">Mała — do ~10 ekranów</option>
-                    <option value="M" selected>Średnia — ~10–40 ekranów</option>
-                    <option value="L">Duża — 40+ ekranów</option>
+                    <option value="S">Mała (do ~10 ekranów)</option>
+                    <option value="M" selected>Średnia (~10–40 ekranów)</option>
+                    <option value="L">Duża (40+ ekranów)</option>
                   </select></label>
                 <label class="field"><span>Backend (API) też w zakresie?</span>
                   <select name="mobile_backend">
@@ -427,7 +482,7 @@
                 <div class="summary__est" id="q-estimate" hidden>
                   <span>Szacowany nakład</span>
                   <b id="q-estimate-val"></b>
-                  <small>orientacyjnie — dokładna wycena po analizie</small>
+                  <small>orientacyjnie, dokładna wycena po analizie zakresu</small>
                 </div>
               </aside>
             </div>
@@ -450,7 +505,7 @@
   <div class="foot__in">
     <p class="foot__brand"><img src="assets/img/logo.svg" alt="" width="20" height="20"> HACKTEST</p>
     <p>© <span id="year">2026</span> Kacper Waliczek · <a href="mailto:k.waliczek@hacktest.pl">k.waliczek@hacktest.pl</a> · <a href="polityka-prywatnosci.html">Polityka prywatności</a></p>
-    <p class="muted small">Testuję wyłącznie systemy, których właściciel wyraził pisemną zgodę.</p>
+    <p class="muted small">Testy realizowane wyłącznie na podstawie umowy i pisemnej autoryzacji właściciela systemu.</p>
   </div>
 </footer>
 

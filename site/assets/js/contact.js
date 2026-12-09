@@ -130,7 +130,7 @@ function status(form, msg, kind) {
 
 /* ---------------- wysyłka ---------------- */
 function bodyText(kind, d) {
-  if (kind === 'message') return `${d.message || ''}\n\n— ${d.name}${d.company ? ', ' + d.company : ''}\n${d.email}`;
+  if (kind === 'message') return `${d.message || ''}\n\n${d.name}${d.company ? ', ' + d.company : ''}\n${d.email}`;
   const lines = ['ZAPYTANIE O WYCENĘ TESTÓW', ''];
   scopeLines(d).forEach(([k, v]) => lines.push(`• ${k}: ${v}`));
   lines.push('', `Termin: ${d.timeline || '-'}`, `Podejście: ${d.approach || '-'}`);
@@ -143,7 +143,7 @@ function bodyText(kind, d) {
 
 function mailto(kind, d) {
   const to = cfg.owner.email || 'k.waliczek@hacktest.pl';
-  const subject = kind === 'quote' ? `Wycena testów — ${d.company || d.name}` : `Wiadomość ze strony — ${d.name}`;
+  const subject = kind === 'quote' ? `Wycena testów: ${d.company || d.name}` : `Wiadomość ze strony od ${d.name}`;
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText(kind, d).slice(0, 1800))}`;
 }
 

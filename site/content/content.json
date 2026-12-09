@@ -9,8 +9,8 @@
   },
 
   "contact": {
-    "web3formsKey": "",
-    "_comment": "Darmowy klucz z https://web3forms.com (wpisz k.waliczek@hacktest.pl). Bez klucza formularz otwiera gotowego maila w programie pocztowym."
+    "web3formsKey": "4b63022f-c1de-4af6-9def-4afb4cb6dbaa",
+    "_comment": "Klucz Web3Forms. Wiadomości z formularza trafiają na k.waliczek@hacktest.pl."
   },
 
   "estimate": { "enabled": true },
