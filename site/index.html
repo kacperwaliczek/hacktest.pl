@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self' https://api.github.com https://services.nvd.nist.gov https://api.first.org https://api.web3forms.com; base-uri 'self'; form-action 'self' https://api.web3forms.com mailto:; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Kacper Waliczek — testy penetracyjne | hacktest.pl</title>
+<meta name="description" content="Testy penetracyjne aplikacji webowych, mobilnych (iOS, Android), systemów AI/LLM, API i infrastruktury. Kacper Waliczek — pentester.">
+<meta name="theme-color" content="#1a1c2c">
+<link rel="canonical" href="https://hacktest.pl/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hacktest.pl/">
+<meta property="og:title" content="Kacper Waliczek — testy penetracyjne">
+<meta property="og:description" content="Web · iOS · Android · AI/LLM · API · Infrastruktura. Znajdę podatności, zanim zrobi to ktoś inny.">
+<meta property="og:image" content="https://hacktest.pl/assets/img/og.png">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jersey-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"hacktest.pl — Kacper Waliczek","url":"https://hacktest.pl/","email":"k.waliczek@hacktest.pl","founder":{"@type":"Person","name":"Kacper Waliczek","sameAs":["https://github.com/kacperwaliczek","https://www.linkedin.com/in/kwaliczek/"]},"areaServed":"PL","serviceType":["Testy penetracyjne aplikacji webowych","Testy bezpieczeństwa aplikacji mobilnych","Testy bezpieczeństwa API","Testy bezpieczeństwa AI/LLM","Testy penetracyjne infrastruktury"]}
+</script>
+<script src="assets/js/app.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<div class="stars" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="nav__in">
+    <a class="logo" href="#main" aria-label="hacktest.pl — początek strony">
+      <img src="assets/img/logo.svg" alt="" width="28" height="28">
+      <span>HACKTEST</span>
+    </a>
+    <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span class="sr-only">Menu</span><span aria-hidden="true">☰</span></button>
+    <nav id="nav-links" class="nav__links" aria-label="Nawigacja">
+      <a href="#uslugi">Usługi</a>
+      <a href="#proces">Proces</a>
+      <a href="#cve">CVE</a>
+      <a href="#certyfikaty" data-optional="certs" hidden>Certyfikaty</a>
+      <a href="#narzedzia" data-optional="tools" hidden>Narzędzia</a>
+      <a href="#ctf" data-optional="ctf" hidden>CTF</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#kontakt" class="btn btn--sm btn--yellow" data-open="quote">Wycena</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="hero__text">
+      <p class="tag"><span class="blink" aria-hidden="true">▶</span> PLAYER 1</p>
+      <h1 class="hero__h1">
+        <span class="hero__name">Kacper Waliczek</span>
+        <span class="hero__role">Testy penetracyjne</span>
+      </h1>
+      <p class="hero__lead">Sprawdzam aplikacje i systemy tak, jak zrobiłby to atakujący — ale zamiast szkód zostawiam raport z&nbsp;konkretnymi poprawkami.</p>
+      <ul class="hero__chips" aria-label="Zakres usług">
+        <li>Web</li><li>iOS</li><li>Android</li><li>AI / LLM</li><li>API</li><li>Infrastruktura</li>
+      </ul>
+      <div class="hero__cta">
+        <a href="#kontakt" class="btn btn--yellow" data-open="quote">▶ Zamów wycenę</a>
+        <a href="#kontakt" class="btn btn--ghost" data-open="msg">Napisz wiadomość</a>
+      </div>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <div class="bubble px">Znajdę bugi, zanim znajdzie je ktoś inny.<span class="bubble__cursor">▌</span></div>
+      <img class="sprite" src="assets/img/hero.svg" alt="" width="264" height="264">
+      <div class="platform"></div>
+    </div>
+  </section>
+
+  <!-- ===================== USŁUGI ===================== -->
+  <section id="uslugi" class="section" aria-labelledby="uslugi-h">
+    <header class="section__head">
+      <p class="stage">STAGE 01</p>
+      <h2 id="uslugi-h">Usługi</h2>
+      <p class="section__lead">Testy manualne według uznanych metodyk. Każdy kończy się raportem z dowodami, oceną ryzyka i rekomendacjami — oraz retestem po poprawkach.</p>
+    </header>
+
+    <div class="grid grid--3">
+      <article class="card px svc" data-accent="blue">
+        <img class="svc__ico" src="assets/img/ico-web.svg" alt="" width="64" height="64">
+        <h3>Aplikacje webowe</h3>
+        <p>Portale, sklepy, SaaS i panele administracyjne — z naciskiem na logikę biznesową.</p>
+        <ul>
+          <li>Autoryzacja, IDOR, eskalacja uprawnień</li>
+          <li>Injection, XSS, SSRF</li>
+          <li>Sesje, OAuth / SSO, JWT</li>
+        </ul>
+        <p class="svc__std">OWASP WSTG · ASVS</p>
+      </article>
+
+      <article class="card px svc" data-accent="cyan">
+        <img class="svc__ico" src="assets/img/ico-ios.svg" alt="" width="64" height="64">
+        <h3>Aplikacje iOS</h3>
+        <p>Analiza statyczna i dynamiczna aplikacji oraz komunikacji z backendem.</p>
+        <ul>
+          <li>Przechowywanie danych, Keychain</li>
+          <li>Pinning i bezpieczeństwo transportu</li>
+          <li>Deep linki, WebView, anti-tamper</li>
+        </ul>
+        <p class="svc__std">OWASP MASVS · MASTG</p>
+      </article>
+
+      <article class="card px svc" data-accent="lime">
+        <img class="svc__ico" src="assets/img/ico-android.svg" alt="" width="64" height="64">
+        <h3>Aplikacje Android</h3>
+        <p>Dekompilacja, analiza komponentów i testy runtime na urządzeniach.</p>
+        <ul>
+          <li>Komponenty eksportowane, intenty</li>
+          <li>Sekrety w kodzie, kryptografia</li>
+          <li>Root detection, pinning, obfuskacja</li>
+        </ul>
+        <p class="svc__std">OWASP MASVS · MASTG</p>
+      </article>
+
+      <article class="card px svc" data-accent="purple">
+        <img class="svc__ico" src="assets/img/ico-ai.svg" alt="" width="64" height="64">
+        <h3>AI / LLM</h3>
+        <p>Chatboty, systemy RAG i agenci z dostępem do narzędzi.</p>
+        <ul>
+          <li>Prompt injection (bezpośredni i pośredni)</li>
+          <li>Wycieki danych i system promptu</li>
+          <li>Nadużycie narzędzi agenta</li>
+        </ul>
+        <p class="svc__std">OWASP Top 10 for LLM</p>
+      </article>
+
+      <article class="card px svc" data-accent="orange">
+        <img class="svc__ico" src="assets/img/ico-api.svg" alt="" width="64" height="64">
+        <h3>API</h3>
+        <p>REST, GraphQL, gRPC — z dokumentacją lub w trybie black-box.</p>
+        <ul>
+          <li>BOLA / BFLA, mass assignment</li>
+          <li>Rate limiting, enumeracja</li>
+          <li>Tokeny, klucze, integracje B2B</li>
+        </ul>
+        <p class="svc__std">OWASP API Top 10</p>
+      </article>
+
+      <article class="card px svc" data-accent="yellow">
+        <img class="svc__ico" src="assets/img/ico-infra.svg" alt="" width="64" height="64">
+        <h3>Infrastruktura</h3>
+        <p>Testy zewnętrzne i wewnętrzne, Active Directory oraz chmura.</p>
+        <ul>
+          <li>Perymetr i usługi wystawione</li>
+          <li>Active Directory, ruch lateralny</li>
+          <li>AWS / Azure / GCP</li>
+        </ul>
+        <p class="svc__std">PTES · NIST SP 800-115</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== PROCES ===================== -->
+  <section id="proces" class="section" aria-labelledby="proces-h">
+    <header class="section__head">
+      <p class="stage">STAGE 02</p>
+      <h2 id="proces-h">Jak pracuję</h2>
+    </header>
+    <ol class="steps">
+      <li class="steps__item"><span class="coin">1</span><h3>Zakres</h3><p>Krótka ankieta lub rozmowa. Ustalamy cele, zakres i termin.</p></li>
+      <li class="steps__item"><span class="coin">2</span><h3>Umowa i NDA</h3><p>Pisemna zgoda na test, okno testowe, kontakt awaryjny.</p></li>
+      <li class="steps__item"><span class="coin">3</span><h3>Testy</h3><p>Krytyczne znaleziska zgłaszam od razu, nie czekając na raport.</p></li>
+      <li class="steps__item"><span class="coin">4</span><h3>Raport</h3><p>Podsumowanie dla zarządu i szczegóły techniczne dla zespołu (PL/EN).</p></li>
+      <li class="steps__item"><span class="coin">5</span><h3>Retest</h3><p>Sprawdzam poprawki i wystawiam raport końcowy.</p></li>
+    </ol>
+  </section>
+
+  <!-- ===================== CVE ===================== -->
+  <section id="cve" class="section" aria-labelledby="cve-h">
+    <header class="section__head">
+      <p class="stage">STAGE 03</p>
+      <h2 id="cve-h">Świeże podatności</h2>
+      <p class="section__lead">Aktualizowane automatycznie z <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV</a>, <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">NVD</a> i <a href="https://github.com/advisories" target="_blank" rel="noopener">GitHub Advisory</a>.</p>
+    </header>
+
+    <div class="cve px">
+      <div class="cve__bar">
+        <div class="seg" role="tablist" aria-label="Filtr podatności">
+          <button role="tab" class="seg__btn is-on" aria-selected="true" data-f="kev" title="Aktywnie wykorzystywane przez atakujących (CISA KEV)">W atakach</button>
+          <button role="tab" class="seg__btn" aria-selected="false" data-f="crit">Krytyczne</button>
+          <button role="tab" class="seg__btn" aria-selected="false" data-f="all">Wszystkie</button>
+        </div>
+        <p class="cve__meta" id="cve-meta">ładowanie…</p>
+      </div>
+      <ul class="cve__list" id="cve-list" aria-live="polite">
+        <li class="cve__empty">Ładowanie podatności…</li>
+      </ul>
+      <div class="cve__foot">
+        <button class="btn btn--sm btn--ghost" id="cve-more" hidden>Pokaż więcej</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CERTYFIKATY (pokazywane, gdy są w content.json) ===================== -->
+  <section id="certyfikaty" class="section" aria-labelledby="cert-h" hidden>
+    <header class="section__head">
+      <p class="stage">ACHIEVEMENTS</p>
+      <h2 id="cert-h">Certyfikaty</h2>
+    </header>
+    <div class="grid grid--4" id="certs"></div>
+  </section>
+
+  <!-- ===================== NARZĘDZIA ===================== -->
+  <section id="narzedzia" class="section" aria-labelledby="tools-h" hidden>
+    <header class="section__head">
+      <p class="stage">INVENTORY</p>
+      <h2 id="tools-h">Narzędzia na GitHubie</h2>
+    </header>
+    <div class="grid grid--3" id="tools"></div>
+  </section>
+
+  <!-- ===================== CTF ===================== -->
+  <section id="ctf" class="section" aria-labelledby="ctf-h" hidden>
+    <header class="section__head">
+      <p class="stage">BONUS STAGE</p>
+      <h2 id="ctf-h">Writeupy z CTF</h2>
+    </header>
+    <div class="ctf" id="ctf-list"></div>
+  </section>
+
+  <!-- ===================== KONTAKT ===================== -->
+  <section id="kontakt" class="section" aria-labelledby="kontakt-h">
+    <header class="section__head">
+      <p class="stage">CONTINUE?</p>
+      <h2 id="kontakt-h">Kontakt</h2>
+    </header>
+
+    <div class="contact">
+      <aside class="contact__side">
+        <div class="card px">
+          <img src="assets/img/ico-mail.svg" alt="" width="48" height="48" class="contact__ico">
+          <ul class="links">
+            <li><span class="links__k">E-mail</span><a id="c-email" href="mailto:k.waliczek@hacktest.pl">k.waliczek@hacktest.pl</a></li>
+            <li><span class="links__k">LinkedIn</span><a id="c-linkedin" href="https://www.linkedin.com/in/kwaliczek/" target="_blank" rel="noopener">in/kwaliczek</a></li>
+            <li><span class="links__k">GitHub</span><a id="c-github" href="https://github.com/kacperwaliczek" target="_blank" rel="noopener">kacperwaliczek</a></li>
+          </ul>
+          <p class="muted small">Odpowiadam zwykle w ciągu jednego dnia roboczego. Nie wysyłaj przez formularz haseł ani danych dostępowych.</p>
+        </div>
+      </aside>
+
+      <div class="contact__main card px">
+        <div class="seg seg--big" role="tablist" aria-label="Rodzaj kontaktu">
+          <button role="tab" id="tab-msg" class="seg__btn is-on" aria-selected="true" aria-controls="form-msg" data-tab="msg">✉ Wiadomość</button>
+          <button role="tab" id="tab-quote" class="seg__btn" aria-selected="false" aria-controls="form-quote" data-tab="quote">★ Wycena testów</button>
+        </div>
+
+        <!-- ===== WIADOMOŚĆ ===== -->
+        <form id="form-msg" class="form" role="tabpanel" aria-labelledby="tab-msg" novalidate data-kind="message">
+          <div class="row row--2">
+            <label class="field"><span>Imię i nazwisko *</span><input name="name" required maxlength="120" autocomplete="name"></label>
+            <label class="field"><span>E-mail *</span><input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+          </div>
+          <label class="field"><span>Firma</span><input name="company" maxlength="160" autocomplete="organization"></label>
+          <label class="field"><span>Wiadomość *</span><textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+          <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="check"><input type="checkbox" name="consent" required><span class="check__box" aria-hidden="true"></span><span>Zgadzam się na przetwarzanie moich danych w celu odpowiedzi na wiadomość (<a href="polityka-prywatnosci.html" target="_blank">polityka prywatności</a>). *</span></label>
+          <div class="form__end">
+            <button class="btn btn--yellow" type="submit">Wyślij ▶</button>
+            <p class="status" role="status"></p>
+          </div>
+        </form>
+
+        <!-- ===== ANKIETA / WYCENA ===== -->
+        <form id="form-quote" class="form quote" role="tabpanel" aria-labelledby="tab-quote" novalidate data-kind="quote" hidden>
+          <div class="progress" aria-hidden="true">
+            <div class="progress__step is-on" data-dot="1"><span>1</span>Co testujemy</div>
+            <div class="progress__step" data-dot="2"><span>2</span>Szczegóły</div>
+            <div class="progress__step" data-dot="3"><span>3</span>Kontakt</div>
+          </div>
+
+          <!-- KROK 1 -->
+          <fieldset class="qstep" data-step="1">
+            <legend>Co mam przetestować? <small>Możesz wybrać kilka.</small></legend>
+            <div class="tiles">
+              <label class="tile"><input type="checkbox" name="scope" value="web"><span class="tile__in"><img src="assets/img/ico-web.svg" alt=""><b>Aplikacja webowa</b></span></label>
+              <label class="tile"><input type="checkbox" name="scope" value="ios"><span class="tile__in"><img src="assets/img/ico-ios.svg" alt=""><b>Aplikacja iOS</b></span></label>
+              <label class="tile"><input type="checkbox" name="scope" value="android"><span class="tile__in"><img src="assets/img/ico-android.svg" alt=""><b>Aplikacja Android</b></span></label>
+              <label class="tile"><input type="checkbox" name="scope" value="ai"><span class="tile__in"><img src="assets/img/ico-ai.svg" alt=""><b>AI / LLM</b></span></label>
+              <label class="tile"><input type="checkbox" name="scope" value="api"><span class="tile__in"><img src="assets/img/ico-api.svg" alt=""><b>API</b></span></label>
+              <label class="tile"><input type="checkbox" name="scope" value="infra"><span class="tile__in"><img src="assets/img/ico-infra.svg" alt=""><b>Infrastruktura</b></span></label>
+            </div>
+          </fieldset>
+
+          <!-- KROK 2 -->
+          <fieldset class="qstep" data-step="2" hidden>
+            <legend>Kilka szczegółów <small>Wystarczy w przybliżeniu.</small></legend>
+
+            <div class="qblock" data-scope="web" hidden>
+              <h4><img src="assets/img/ico-web.svg" alt=""> Aplikacja webowa</h4>
+              <div class="row row--2">
+                <label class="field"><span>Wielkość aplikacji</span>
+                  <select name="web_size">
+                    <option value="S">Mała — do ~15 ekranów</option>
+                    <option value="M" selected>Średnia — ~15–50 ekranów</option>
+                    <option value="L">Duża — ~50–150 ekranów</option>
+                    <option value="XL">Bardzo duża — 150+</option>
+                  </select></label>
+                <label class="field"><span>Role użytkowników</span>
+                  <select name="web_roles">
+                    <option value="1">1 (np. tylko klient)</option>
+                    <option value="2" selected>2–3 (np. użytkownik + admin)</option>
+                    <option value="5">4 lub więcej</option>
+                  </select></label>
+              </div>
+            </div>
+
+            <div class="qblock" data-scope="ios android" hidden>
+              <h4><img src="assets/img/ico-ios.svg" alt=""> Aplikacja mobilna</h4>
+              <div class="row row--2">
+                <label class="field"><span>Wielkość aplikacji</span>
+                  <select name="mobile_size">
+                    <option value="S">Mała — do ~10 ekranów</option>
+                    <option value="M" selected>Średnia — ~10–40 ekranów</option>
+                    <option value="L">Duża — 40+ ekranów</option>
+                  </select></label>
+                <label class="field"><span>Backend (API) też w zakresie?</span>
+                  <select name="mobile_backend">
+                    <option value="tak">Tak</option>
+                    <option value="nie">Nie, tylko aplikacja</option>
+                    <option value="nie wiem">Nie wiem</option>
+                  </select></label>
+              </div>
+            </div>
+
+            <div class="qblock" data-scope="ai" hidden>
+              <h4><img src="assets/img/ico-ai.svg" alt=""> AI / LLM</h4>
+              <label class="field"><span>Rodzaj systemu</span>
+                <select name="ai_type">
+                  <option value="chatbot">Chatbot / asystent</option>
+                  <option value="rag">Chatbot z bazą wiedzy (RAG)</option>
+                  <option value="agent">Agent wykonujący akcje (narzędzia, API)</option>
+                  <option value="multi">Kilka agentów / MCP</option>
+                </select></label>
+            </div>
+
+            <div class="qblock" data-scope="api" hidden>
+              <h4><img src="assets/img/ico-api.svg" alt=""> API</h4>
+              <div class="row row--2">
+                <label class="field"><span>Liczba endpointów</span>
+                  <select name="api_endpoints">
+                    <option value="S">do 25</option>
+                    <option value="M" selected>25–75</option>
+                    <option value="L">75–200</option>
+                    <option value="XL">200+</option>
+                  </select></label>
+                <label class="field"><span>Dokumentacja</span>
+                  <select name="api_docs">
+                    <option value="openapi">Jest (OpenAPI / Postman)</option>
+                    <option value="partial">Częściowa</option>
+                    <option value="none">Brak</option>
+                  </select></label>
+              </div>
+            </div>
+
+            <div class="qblock" data-scope="infra" hidden>
+              <h4><img src="assets/img/ico-infra.svg" alt=""> Infrastruktura</h4>
+              <div class="pills" role="group" aria-label="Zakres infrastruktury">
+                <label class="pill"><input type="checkbox" name="infra_type" value="zewnętrzna" checked><span>Zewnętrzna (z internetu)</span></label>
+                <label class="pill"><input type="checkbox" name="infra_type" value="wewnętrzna + AD"><span>Wewnętrzna / Active Directory</span></label>
+                <label class="pill"><input type="checkbox" name="infra_type" value="chmura"><span>Chmura</span></label>
+              </div>
+              <label class="field"><span>Liczba adresów IP / serwerów</span>
+                <select name="infra_hosts">
+                  <option value="S">do 16</option>
+                  <option value="M" selected>16–64</option>
+                  <option value="L">64–256</option>
+                  <option value="XL">256+</option>
+                </select></label>
+            </div>
+
+            <div class="qblock qblock--common">
+              <h4>Ogólne</h4>
+              <div class="row row--2">
+                <label class="field"><span>Kiedy?</span>
+                  <select name="timeline">
+                    <option>Jak najszybciej</option>
+                    <option selected>W ciągu miesiąca</option>
+                    <option>Za 1–3 miesiące</option>
+                    <option>Elastycznie</option>
+                  </select></label>
+                <label class="field"><span>Wiedza testera</span>
+                  <select name="approach">
+                    <option value="grey-box" selected>Grey-box: konta testowe</option>
+                    <option value="black-box">Black-box: bez informacji</option>
+                    <option value="white-box">White-box: z kodem źródłowym</option>
+                  </select></label>
+              </div>
+              <div class="pills" role="group" aria-label="Wymagania">
+                <span class="pills__label">Wymagania (opcjonalnie):</span>
+                <label class="pill"><input type="checkbox" name="compliance" value="NIS2"><span>NIS2</span></label>
+                <label class="pill"><input type="checkbox" name="compliance" value="DORA"><span>DORA</span></label>
+                <label class="pill"><input type="checkbox" name="compliance" value="ISO 27001"><span>ISO 27001</span></label>
+                <label class="pill"><input type="checkbox" name="compliance" value="PCI DSS"><span>PCI DSS</span></label>
+                <label class="pill"><input type="checkbox" name="compliance" value="raport EN"><span>Raport po angielsku</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- KROK 3 -->
+          <fieldset class="qstep" data-step="3" hidden>
+            <legend>Gdzie wysłać wycenę?</legend>
+            <div class="quote__final">
+              <div class="quote__fields">
+                <div class="row row--2">
+                  <label class="field"><span>Imię i nazwisko *</span><input name="name" required maxlength="120" autocomplete="name"></label>
+                  <label class="field"><span>Firma *</span><input name="company" required maxlength="160" autocomplete="organization"></label>
+                </div>
+                <div class="row row--2">
+                  <label class="field"><span>E-mail *</span><input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+                  <label class="field"><span>Telefon</span><input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+                </div>
+                <label class="field"><span>Coś jeszcze?</span><textarea name="notes" rows="3" maxlength="3000" placeholder="np. adres aplikacji, technologie, ograniczenia"></textarea></label>
+                <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <label class="check"><input type="checkbox" name="consent" required><span class="check__box" aria-hidden="true"></span><span>Zgadzam się na przetwarzanie moich danych w celu przygotowania wyceny (<a href="polityka-prywatnosci.html" target="_blank">polityka prywatności</a>). *</span></label>
+              </div>
+              <aside class="summary px" aria-live="polite">
+                <p class="summary__h">Twoje zapytanie</p>
+                <ul id="q-summary"></ul>
+                <div class="summary__est" id="q-estimate" hidden>
+                  <span>Szacowany nakład</span>
+                  <b id="q-estimate-val"></b>
+                  <small>orientacyjnie — dokładna wycena po analizie</small>
+                </div>
+              </aside>
+            </div>
+          </fieldset>
+
+          <div class="form__end">
+            <button class="btn btn--ghost" type="button" data-nav="prev" hidden>◀ Wstecz</button>
+            <button class="btn btn--yellow" type="button" data-nav="next">Dalej ▶</button>
+            <button class="btn btn--yellow" type="submit" hidden>Wyślij zapytanie ▶</button>
+            <p class="status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__hills" aria-hidden="true"></div>
+  <div class="foot__in">
+    <p class="foot__brand"><img src="assets/img/logo.svg" alt="" width="20" height="20"> HACKTEST</p>
+    <p>© <span id="year">2026</span> Kacper Waliczek · <a href="mailto:k.waliczek@hacktest.pl">k.waliczek@hacktest.pl</a> · <a href="polityka-prywatnosci.html">Polityka prywatności</a></p>
+    <p class="muted small">Testuję wyłącznie systemy, których właściciel wyraził pisemną zgodę.</p>
+  </div>
+</footer>
+
+<dialog id="reader" class="reader" aria-labelledby="reader-title">
+  <div class="reader__box px">
+    <div class="reader__head"><h2 id="reader-title">Writeup</h2><button class="reader__close" id="reader-close" aria-label="Zamknij">✕</button></div>
+    <div class="reader__body" id="reader-body"></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

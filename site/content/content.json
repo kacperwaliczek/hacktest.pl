@@ -1,0 +1,29 @@
+{
+  "_info": "Twoje dane. Puste listy (certs, writeups) = sekcja jest ukryta na stronie. Format wpisów: README.md.",
+
+  "owner": {
+    "name": "Kacper Waliczek",
+    "email": "k.waliczek@hacktest.pl",
+    "github": "kacperwaliczek",
+    "linkedin": "https://www.linkedin.com/in/kwaliczek/"
+  },
+
+  "contact": {
+    "web3formsKey": "",
+    "_comment": "Darmowy klucz z https://web3forms.com (wpisz k.waliczek@hacktest.pl). Bez klucza formularz otwiera gotowego maila w programie pocztowym."
+  },
+
+  "estimate": { "enabled": true },
+
+  "github": {
+    "auto": true,
+    "topics": [],
+    "exclude": ["kacperwaliczek", "hacktest.pl"],
+    "max": 6,
+    "_comment": "auto=true: sekcja Narzędzia pokazuje Twoje publiczne repozytoria (bez forków). topics np. [\"pentest\"] = tylko repozytoria z tym topikiem."
+  },
+
+  "certs": [],
+
+  "writeups": []
+}

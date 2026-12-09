@@ -1,0 +1,4 @@
+Contact: mailto:k.waliczek@hacktest.pl
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: pl, en
+Canonical: https://hacktest.pl/.well-known/security.txt
