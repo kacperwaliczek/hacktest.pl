@@ -1,9 +1,9 @@
 // hacktest.pl: główny moduł
-import { $, $$ } from './util.js?v=4';
-import { initFeed } from './feed.js?v=4';
-import { initContent } from './content.js?v=4';
-import { initContact, openTab } from './contact.js?v=4';
-import { initBugs } from './bugs.js?v=4';
+import { $, $$ } from './util.js?v=5';
+import { initFeed } from './feed.js?v=5';
+import { initContent } from './content.js?v=5';
+import { initContact, openTab } from './contact.js?v=5';
+import { initBugs } from './bugs.js?v=5';
 
 async function loadContent() {
   try {

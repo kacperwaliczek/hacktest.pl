@@ -1,6 +1,6 @@
 // Polowanie na bugi: co jakiś czas przez ekran przelatuje pikselowy robaczek.
 // Kliknięcie = mały wybuch + punkt. Wyłączone przy "ograniczonym ruchu" w systemie.
-import { store } from './util.js?v=4';
+import { store } from './util.js?v=5';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -48,6 +48,17 @@ function bugSvg(kind, color) {
   return svg;
 }
 
+/* ---------------- warstwa na stronie (przewija się razem z treścią) ---------------- */
+let layer = null;
+function getLayer() {
+  if (layer) return layer;
+  layer = document.createElement('div');
+  layer.className = 'bug-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.append(layer);
+  return layer;
+}
+
 /* ---------------- licznik ---------------- */
 let score = +(store.get('ht-bugs') || 0) || 0;
 let hud = null;
@@ -80,13 +91,14 @@ function toast(msg) {
 
 /* ---------------- wybuch ---------------- */
 function explode(x, y, color) {
+  const L = getLayer();
   const parts = 14;
   for (let i = 0; i < parts; i++) {
     const p = document.createElement('div');
     p.className = 'bug-px';
     p.style.background = i % 4 === 0 ? '#f4f4f4' : color;
     p.style.left = (x - 3) + 'px'; p.style.top = (y - 3) + 'px';
-    document.body.append(p);
+    L.append(p);
     const ang = (Math.PI * 2 * i) / parts + Math.random() * 0.4;
     const dist = 24 + Math.random() * 38;
     p.animate([
@@ -97,7 +109,7 @@ function explode(x, y, color) {
   const pts = document.createElement('div');
   pts.className = 'bug-pts'; pts.textContent = '+1';
   pts.style.left = (x - 8) + 'px'; pts.style.top = (y - 12) + 'px';
-  document.body.append(pts);
+  L.append(pts);
   pts.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-34px)', opacity: 0 }], { duration: 800, easing: 'ease-out' }).onfinish = () => pts.remove();
 }
 
@@ -112,12 +124,12 @@ function spawn() {
   el.setAttribute('aria-hidden', 'true');
   const svg = bugSvg(kind, color);
   el.append(svg);
-  document.body.append(el);
+  getLayer().append(el);
 
-  const W = innerWidth, H = innerHeight;
+  const W = document.documentElement.clientWidth, H = innerHeight;
   const fromLeft = Math.random() < 0.5;
   const speed = 70 + Math.random() * 60;            // px/s
-  const baseY = 100 + Math.random() * Math.max(60, H - 220);
+  const baseY = scrollY + 100 + Math.random() * Math.max(60, H - 220); // pozycja na stronie, nie na ekranie
   const amp = 18 + Math.random() * 40, freq = 0.8 + Math.random() * 1.2;
   const start = performance.now();
   const bug = { el, dead: false };
@@ -143,7 +155,7 @@ function spawn() {
     bug.dead = true; live.delete(bug);
     const r = el.getBoundingClientRect();
     el.remove();
-    explode(r.left + r.width / 2, r.top + r.height / 2, color);
+    explode(r.left + scrollX + r.width / 2, r.top + scrollY + r.height / 2, color);
     score++; store.set('ht-bugs', String(score)); renderHud(true);
     if (MILESTONES[score]) toast(MILESTONES[score]);
   });
