@@ -1,8 +1,9 @@
 // hacktest.pl: główny moduł
-import { $, $$ } from './util.js?v=3';
-import { initFeed } from './feed.js?v=3';
-import { initContent } from './content.js?v=3';
-import { initContact, openTab } from './contact.js?v=3';
+import { $, $$ } from './util.js?v=4';
+import { initFeed } from './feed.js?v=4';
+import { initContent } from './content.js?v=4';
+import { initContact, openTab } from './contact.js?v=4';
+import { initBugs } from './bugs.js?v=4';
 
 async function loadContent() {
   try {
@@ -69,23 +70,40 @@ function konami() {
   });
 }
 
-// Kafelki usług: kliknięcie w kafelek rozwija / zwija pełną listę OWASP Top 10
+// Kafelki usług: naraz rozwinięty jest tylko jeden. Lista nachodzi na kafelek poniżej,
+// więc strona się nie przesuwa. Zwijanie: klik poza kafelkiem, w inny kafelek, Esc lub przewinięcie.
 function tiles() {
-  $$('.svc').forEach(card => {
-    const toggle = () => card.setAttribute('aria-expanded', String(card.classList.toggle('is-open')));
+  const cards = $$('.svc');
+  let open = null, openY = 0;
+  const set = (card, on) => {
+    card.classList.toggle('is-open', on);
+    card.setAttribute('aria-expanded', String(on));
+    const extra = $('.svc__extra', card); if (extra) extra.setAttribute('aria-hidden', String(!on));
+  };
+  const close = () => { if (open) { set(open, false); open = null; } };
+  const toggle = (card) => {
+    if (open === card) return close();
+    close();
+    set(card, true); open = card; openY = scrollY;
+  };
+  cards.forEach(card => {
     card.addEventListener('click', e => {
       if (e.target.closest('a')) return;
-      if (window.getSelection && String(window.getSelection()).length) return; // zaznaczanie tekstu
-      toggle();
+      if (window.getSelection && String(window.getSelection()).length) return;
+      e.stopPropagation();
+      toggle(card);
     });
     card.addEventListener('keydown', e => {
-      if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); }
+      if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(card); }
     });
   });
+  document.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  addEventListener('scroll', () => { if (open && Math.abs(scrollY - openY) > 160) close(); }, { passive: true });
 }
 
 async function init() {
-  nav(); konami(); tiles();
+  nav(); konami(); tiles(); initBugs();
   const contentP = loadContent();
   initFeed();
   const content = await contentP;

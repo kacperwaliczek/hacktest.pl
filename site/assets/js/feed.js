@@ -1,8 +1,8 @@
 // Sekcja "Świeże podatności".
 // 1) data/feed.json — budowany automatycznie co 3 h przez GitHub Actions (CISA KEV + NVD + GitHub + EPSS)
 // 2) jeśli plik jest starszy niż 12 h lub go brak — dane pobierane na żywo z NVD i GitHub (zawsze aktualne)
-import { $, $$, h, safeHref } from './util.js?v=3';
-import { merge, normNvd, normGhsa, nvdQueries, applyEpss, URLS } from './feed-core.js?v=3';
+import { $, $$, h, safeHref } from './util.js?v=4';
+import { merge, normNvd, normGhsa, nvdQueries, applyEpss, URLS } from './feed-core.js?v=4';
 
 const STALE_MS = 12 * 3600 * 1000;
 const PAGE = 6;

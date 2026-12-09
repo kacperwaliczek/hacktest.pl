@@ -1,5 +1,5 @@
 // Certyfikaty, narzędzia (GitHub) i writeupy CTF. Sekcja pojawia się tylko, gdy ma treść.
-import { $, h, safeHref } from './util.js?v=3';
+import { $, h, safeHref } from './util.js?v=4';
 
 function reveal(key, id) {
   $('#' + id).hidden = false;
