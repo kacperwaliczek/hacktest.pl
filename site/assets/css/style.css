@@ -197,9 +197,10 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 .svc.is-open .svc__top .more { animation: pop .18s steps(3); }
 @keyframes pop { from { opacity: 0; transform: translateY(-4px); } }
 .svc { cursor: pointer; }
-.svc__more { margin-top: auto; align-self: flex-start; font-family: var(--f-head); font-size: 22px; line-height: 1; color: var(--ac); background: none; border: 0; padding: 12px 0 0; cursor: pointer; }
-.svc__more:hover { text-decoration: underline; text-underline-offset: 4px; }
-.svc.is-open .svc__more span { display: inline-block; transform: rotate(180deg); }
+.svc::after { content: "▾"; position: absolute; top: 22px; right: 22px; font-size: 20px; line-height: 1; color: var(--ac); opacity: .7; transition: transform .15s steps(2); }
+.svc:hover::after { opacity: 1; }
+.svc.is-open::after { transform: rotate(180deg); }
+.svc:focus-visible { outline: 3px solid var(--c-yellow); outline-offset: 6px; }
 .svc__note { margin-top: 26px; }
 
 /* ---------- proces ---------- */

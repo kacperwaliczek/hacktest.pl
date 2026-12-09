@@ -1,8 +1,8 @@
 // hacktest.pl: główny moduł
-import { $, $$ } from './util.js';
-import { initFeed } from './feed.js';
-import { initContent } from './content.js';
-import { initContact, openTab } from './contact.js';
+import { $, $$ } from './util.js?v=3';
+import { initFeed } from './feed.js?v=3';
+import { initContent } from './content.js?v=3';
+import { initContact, openTab } from './contact.js?v=3';
 
 async function loadContent() {
   try {
@@ -69,20 +69,17 @@ function konami() {
   });
 }
 
-// Kafelki usług: kliknięcie rozwija pełną listę OWASP Top 10
+// Kafelki usług: kliknięcie w kafelek rozwija / zwija pełną listę OWASP Top 10
 function tiles() {
   $$('.svc').forEach(card => {
-    const btn = $('.svc__more', card);
-    const label = btn.firstChild;
-    const toggle = () => {
-      const open = card.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', String(open));
-      label.textContent = open ? 'Zwiń listę ' : 'Pełna lista Top 10 ';
-    };
+    const toggle = () => card.setAttribute('aria-expanded', String(card.classList.toggle('is-open')));
     card.addEventListener('click', e => {
       if (e.target.closest('a')) return;
       if (window.getSelection && String(window.getSelection()).length) return; // zaznaczanie tekstu
       toggle();
+    });
+    card.addEventListener('keydown', e => {
+      if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); }
     });
   });
 }

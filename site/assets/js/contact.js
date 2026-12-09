@@ -1,6 +1,6 @@
 // Formularz kontaktowy + ankieta wyceny.
 // Wysyłka przez Web3Forms (darmowe, bez backendu). Bez klucza — fallback: gotowy e-mail w programie pocztowym.
-import { $, $$, h } from './util.js';
+import { $, $$, h } from './util.js?v=3';
 
 const ENDPOINT = 'https://api.web3forms.com/submit';
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;

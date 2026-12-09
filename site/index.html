@@ -19,11 +19,11 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jersey-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"hacktest.pl · Kacper Waliczek","url":"https://hacktest.pl/","email":"k.waliczek@hacktest.pl","founder":{"@type":"Person","name":"Kacper Waliczek","sameAs":["https://github.com/kacperwaliczek","https://www.linkedin.com/in/kwaliczek/"]},"areaServed":"PL","serviceType":["Testy penetracyjne aplikacji webowych","Testy bezpieczeństwa aplikacji mobilnych","Testy bezpieczeństwa API","Testy bezpieczeństwa AI/LLM","Testy penetracyjne infrastruktury"]}
 </script>
-<script src="assets/js/app.js" type="module"></script>
+<script src="assets/js/app.js?v=3" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">Przejdź do treści</a>
@@ -59,7 +59,7 @@
         <span class="hero__name">Kacper Waliczek</span>
         <span class="hero__role">Testy penetracyjne</span>
       </h1>
-      <p class="hero__lead">Pentester z doświadczeniem w testach penetracyjnych aplikacji webowych i mobilnych, systemów AI, API oraz infrastruktury. Testy realizuję zgodnie z metodykami OWASP, a ich wynikiem jest raport w języku polskim lub angielskim z opisem podatności, oceną ryzyka i rekomendacjami naprawczymi. Po teście wspieram zespół w usuwaniu podatności i weryfikuję wdrożone poprawki.</p>
+      <p class="hero__lead">Pentester z doświadczeniem w testach penetracyjnych aplikacji webowych i mobilnych, systemów AI, API oraz infrastruktury. Wynikiem testów jest raport w języku polskim lub angielskim z opisem podatności, oceną ryzyka i rekomendacjami naprawczymi. Po teście wspieram zespół w usuwaniu podatności i weryfikuję wdrożone poprawki.</p>
       <ul class="hero__chips" aria-label="Zakres usług">
         <li>Web</li><li>iOS</li><li>Android</li><li>AI / LLM</li><li>API</li><li>Infrastruktura</li>
       </ul>
@@ -69,7 +69,7 @@
       </div>
     </div>
     <div class="hero__art" aria-hidden="true">
-      <div class="bubble px">Testy penetracyjne zgodne z metodyką OWASP<span class="bubble__cursor">▌</span></div>
+      <div class="bubble px">Znajdę bugi, zanim znajdzie je ktoś inny.<span class="bubble__cursor">▌</span></div>
       <img class="sprite" src="assets/img/hero.svg" alt="" width="264" height="264">
       <div class="platform"></div>
     </div>
@@ -84,7 +84,7 @@
     </header>
 
     <div class="grid grid--3">
-      <article class="card px svc" data-accent="blue">
+      <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="blue">
         <img class="svc__ico" src="assets/img/ico-web.svg" alt="" width="64" height="64">
         <h3>Aplikacje webowe</h3>
         <p>Portale, sklepy internetowe, systemy SaaS i panele administracyjne, z naciskiem na kontrolę dostępu i logikę biznesową.</p>
@@ -102,10 +102,9 @@
           <li class="more"><code>A09</code>Security Logging &amp; Alerting Failures</li>
           <li class="more"><code>A10</code>Mishandling of Exceptional Conditions</li>
         </ol>
-        <button class="svc__more" type="button" aria-expanded="false">Pełna lista Top 10 <span aria-hidden="true">▾</span></button>
       </article>
 
-      <article class="card px svc" data-accent="cyan">
+      <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="cyan">
         <img class="svc__ico" src="assets/img/ico-ios.svg" alt="" width="64" height="64">
         <h3>Aplikacje iOS</h3>
         <p>Analiza statyczna i dynamiczna aplikacji (IPA) na urządzeniach fizycznych oraz weryfikacja komunikacji z backendem.</p>
@@ -123,10 +122,9 @@
           <li class="more"><code>M9</code>Insecure Data Storage</li>
           <li class="more"><code>M10</code>Insufficient Cryptography</li>
         </ol>
-        <button class="svc__more" type="button" aria-expanded="false">Pełna lista Top 10 <span aria-hidden="true">▾</span></button>
       </article>
 
-      <article class="card px svc" data-accent="lime">
+      <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="lime">
         <img class="svc__ico" src="assets/img/ico-android.svg" alt="" width="64" height="64">
         <h3>Aplikacje Android</h3>
         <p>Dekompilacja APK/AAB, analiza komponentów aplikacji i testy w czasie działania na urządzeniach z rootem oraz emulatorach.</p>
@@ -144,10 +142,9 @@
           <li class="more"><code>M9</code>Insecure Data Storage</li>
           <li class="more"><code>M10</code>Insufficient Cryptography</li>
         </ol>
-        <button class="svc__more" type="button" aria-expanded="false">Pełna lista Top 10 <span aria-hidden="true">▾</span></button>
       </article>
 
-      <article class="card px svc" data-accent="purple">
+      <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="purple">
         <img class="svc__ico" src="assets/img/ico-ai.svg" alt="" width="64" height="64">
         <h3>AI / LLM</h3>
         <p>Chatboty, systemy RAG i agenci z dostępem do narzędzi, danych oraz integracji zewnętrznych.</p>
@@ -165,10 +162,9 @@
           <li class="more"><code>LLM09</code>Misinformation</li>
           <li class="more"><code>LLM10</code>Unbounded Consumption</li>
         </ol>
-        <button class="svc__more" type="button" aria-expanded="false">Pełna lista Top 10 <span aria-hidden="true">▾</span></button>
       </article>
 
-      <article class="card px svc" data-accent="orange">
+      <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="orange">
         <img class="svc__ico" src="assets/img/ico-api.svg" alt="" width="64" height="64">
         <h3>API</h3>
         <p>REST, GraphQL, gRPC i SOAP. Testy w oparciu o dokumentację (OpenAPI, Postman) lub w trybie black-box.</p>
@@ -186,10 +182,9 @@
           <li class="more"><code>API9</code>Improper Inventory Management</li>
           <li class="more"><code>API10</code>Unsafe Consumption of APIs</li>
         </ol>
-        <button class="svc__more" type="button" aria-expanded="false">Pełna lista Top 10 <span aria-hidden="true">▾</span></button>
       </article>
 
-      <article class="card px svc" data-accent="yellow">
+      <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="yellow">
         <img class="svc__ico" src="assets/img/ico-infra.svg" alt="" width="64" height="64">
         <h3>Infrastruktura</h3>
         <p>Testy zewnętrzne i wewnętrzne, Active Directory oraz środowiska chmurowe (AWS, Azure, GCP).</p>
@@ -207,10 +202,9 @@
           <li class="more"><code>ISR09</code>Insecure Access to Resources and Management Components</li>
           <li class="more"><code>ISR10</code>Insufficient Asset Management and Documentation</li>
         </ol>
-        <button class="svc__more" type="button" aria-expanded="false">Pełna lista Top 10 <span aria-hidden="true">▾</span></button>
       </article>
     </div>
-    <p class="svc__note muted small">Listy OWASP Top 10 wyznaczają minimalny zakres. Testy obejmują również logikę biznesową i scenariusze specyficzne dla danego systemu.</p>
+    <p class="svc__note muted small">Powyższe listy wyznaczają minimalny zakres. Testy obejmują również logikę biznesową i scenariusze specyficzne dla danego systemu.</p>
   </section>
 
   <!-- ===================== PROCES ===================== -->
@@ -222,7 +216,7 @@
     <ol class="steps">
       <li class="steps__item"><span class="coin" aria-hidden="true">1</span><h3>Scoping</h3><p>Ustalenie zakresu i wyłączeń, celów testu, podejścia (black, grey lub white-box), środowiska oraz harmonogramu.</p></li>
       <li class="steps__item"><span class="coin" aria-hidden="true">2</span><h3>Formalności</h3><p>Umowa, NDA i pisemna autoryzacja testu. Okno testowe, kontakty techniczne i procedura eskalacji.</p></li>
-      <li class="steps__item"><span class="coin" aria-hidden="true">3</span><h3>Testy</h3><p>Rekonesans, analiza i eksploitacja zgodnie z metodyką OWASP. Podatności krytyczne zgłaszam natychmiast, bez czekania na raport.</p></li>
+      <li class="steps__item"><span class="coin" aria-hidden="true">3</span><h3>Testy</h3><p>Rekonesans, analiza i eksploitacja podatności. Podatności krytyczne zgłaszam natychmiast, bez czekania na raport.</p></li>
       <li class="steps__item"><span class="coin" aria-hidden="true">4</span><h3>Raport</h3><p>Raport PL lub EN: podsumowanie zarządcze, opis podatności z PoC, ocena CVSS i rekomendacje. Omówienie wyników z zespołem.</p></li>
       <li class="steps__item"><span class="coin" aria-hidden="true">5</span><h3>Retest</h3><p>Weryfikacja wdrożonych poprawek i raport końcowy z aktualnym statusem każdej podatności.</p></li>
     </ol>
