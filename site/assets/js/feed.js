@@ -1,13 +1,13 @@
 // Sekcja "Świeże podatności".
 // 1) data/feed.json — budowany automatycznie co 3 h przez GitHub Actions (CISA KEV + NVD + GitHub + EPSS)
 // 2) jeśli plik jest starszy niż 12 h lub go brak — dane pobierane na żywo z NVD i GitHub (zawsze aktualne)
-import { $, $$, h, safeHref } from './util.js?v=5';
-import { merge, normNvd, normGhsa, nvdQueries, applyEpss, URLS } from './feed-core.js?v=5';
+import { $, $$, h, safeHref } from './util.js?v=7';
+import { merge, normNvd, normGhsa, nvdQueries, applyEpss, URLS } from './feed-core.js?v=7';
 
 const STALE_MS = 12 * 3600 * 1000;
 const PAGE = 6;
 const SEV_PL = { CRITICAL: 'KRYT.', HIGH: 'WYSOKA', MEDIUM: 'ŚREDNIA', LOW: 'NISKA', UNKNOWN: '' };
-const st = { items: [], filter: 'kev', shown: PAGE, open: new Set(), generated: null, live: false };
+const st = { items: [], filter: 'kev', shown: PAGE, open: null, generated: null, live: false };
 
 async function getJson(url, timeout = 15000, headers) {
   const ctrl = new AbortController();
@@ -63,16 +63,37 @@ function list() {
   return it;
 }
 
+function detail(i) {
+  const d = h('div', { class: 'ci__detail' });
+  if (i.desc) d.append(h('p', null, i.desc));
+  if (i.score != null) d.append(h('p', null, h('b', null, 'CVSS ' + (i.cvssVer || '') + ': '), Number(i.score).toFixed(1), i.vector ? h('span', { class: 'ci__vec' }, ' · ' + i.vector) : null));
+  if (i.epss != null) d.append(h('p', null, h('b', null, 'EPSS: '), `${(i.epss * 100).toFixed(1)}% szans na wykorzystanie w 30 dni`));
+  if (i.kev && i.kev.due) d.append(h('p', null, h('b', null, 'Termin CISA: '), i.kev.due));
+  if (i.pkgs && i.pkgs.length) d.append(h('p', null, h('b', null, 'Pakiety: '), i.pkgs.join(', ')));
+  const links = h('p', { class: 'ci__links' });
+  const add = (u, t) => { const s = safeHref(u); if (s) links.append(h('a', { href: s, target: '_blank', rel: 'noopener noreferrer' }, t + ' ↗')); };
+  if (i.id.startsWith('CVE-')) add('https://nvd.nist.gov/vuln/detail/' + i.id, 'NVD');
+  if (i.ghsa) add('https://github.com/advisories/' + i.ghsa, 'GitHub Advisory');
+  if (i.kev) add('https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=' + encodeURIComponent(i.id), 'CISA KEV');
+  (i.refs || []).slice(0, 2).forEach((u, n) => add(u, 'Źródło ' + (n + 1)));
+  d.append(links);
+  return d;
+}
+
+function setOpen(li, on) {
+  li.classList.toggle('is-open', on);
+  li.querySelector('.ci__row').setAttribute('aria-expanded', String(on));
+}
+
 function row(i) {
-  const open = st.open.has(i.id);
   const sev = i.sev in SEV_PL ? i.sev : 'UNKNOWN';
-  const li = h('li', { class: 'ci' + (open ? ' is-open' : '') });
+  const li = h('li', { class: 'ci', dataset: { id: i.id } });
   const badges = h('span', { class: 'badges' });
   if (i.kev && st.filter !== 'kev') badges.append(h('span', { class: 'badge badge--kev', title: 'Aktywnie wykorzystywana (CISA KEV)' }, 'W ATAKACH'));
   if (i.kev && i.kev.ransomware) badges.append(h('span', { class: 'badge badge--rw', title: 'Wykorzystywana przez grupy ransomware' }, 'RANSOMWARE'));
   if (i.epssPct >= 0.95) badges.append(h('span', { class: 'badge badge--epss', title: `EPSS ${(i.epss * 100).toFixed(1)}%` }, 'EPSS'));
 
-  const btn = h('button', { class: 'ci__row', type: 'button', 'aria-expanded': String(open) },
+  const btn = h('button', { class: 'ci__row', type: 'button', 'aria-expanded': 'false' },
     h('span', { class: 'ci__sev sev--' + (sev === 'UNKNOWN' && i.kev ? 'CRITICAL' : sev) },
       i.score != null ? Number(i.score).toFixed(1) : (i.kev ? '!' : '?'),
       h('small', null, SEV_PL[sev] || (i.kev ? 'EXPL.' : 'N/D'))),
@@ -80,27 +101,21 @@ function row(i) {
       h('span', { class: 'ci__top' }, h('span', { class: 'ci__id' }, i.id), i.product ? h('span', { class: 'ci__prod' }, i.product) : null),
       h('span', { class: 'ci__title' }, i.title || i.desc || '')),
     h('span', { class: 'ci__side' }, badges, h('span', { class: 'ci__date' }, fmtDate(i.kev ? i.kev.added : i.date))));
-  btn.addEventListener('click', () => { open ? st.open.delete(i.id) : st.open.add(i.id); li.replaceWith(row(i)); });
-  li.append(btn);
+  const wrap = h('div', { class: 'ci__wrap' }, h('div', null));
+  li.append(btn, wrap);
 
-  if (open) {
-    const d = h('div', { class: 'ci__detail' });
-    if (i.desc) d.append(h('p', null, i.desc));
-    const facts = [];
-    if (i.score != null) facts.push(['CVSS ' + (i.cvssVer || ''), `${Number(i.score).toFixed(1)} ${i.vector || ''}`]);
-    if (i.epss != null) facts.push(['EPSS', `${(i.epss * 100).toFixed(1)}% szans na wykorzystanie w 30 dni`]);
-    if (i.kev && i.kev.due) facts.push(['Termin CISA', i.kev.due]);
-    if (i.pkgs && i.pkgs.length) facts.push(['Pakiety', i.pkgs.join(', ')]);
-    facts.forEach(([k, v]) => d.append(h('p', null, h('b', null, k + ': '), v)));
-    const links = h('p', { class: 'ci__links' });
-    const add = (u, t) => { const s = safeHref(u); if (s) links.append(h('a', { href: s, target: '_blank', rel: 'noopener noreferrer' }, t + ' ↗')); };
-    if (i.id.startsWith('CVE-')) add('https://nvd.nist.gov/vuln/detail/' + i.id, 'NVD');
-    if (i.ghsa) add('https://github.com/advisories/' + i.ghsa, 'GitHub Advisory');
-    if (i.kev) add('https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=' + encodeURIComponent(i.id), 'CISA KEV');
-    (i.refs || []).slice(0, 2).forEach((u, n) => add(u, 'Źródło ' + (n + 1)));
-    d.append(links);
-    li.append(d);
-  }
+  btn.addEventListener('click', () => {
+    const opening = !li.classList.contains('is-open');
+    // naraz rozwinięta jest tylko jedna pozycja
+    document.querySelectorAll('#cve-list .ci.is-open').forEach(o => { if (o !== li) setOpen(o, false); });
+    if (opening) {
+      if (!wrap.firstChild.childNodes.length) wrap.firstChild.append(detail(i)); // szczegóły budowane przy pierwszym otwarciu
+      void wrap.offsetHeight; // start animacji od zera
+      st.open = i.id;
+    } else st.open = null;
+    setOpen(li, opening);
+  });
+  if (st.open === i.id) { wrap.firstChild.append(detail(i)); setOpen(li, true); }
   return li;
 }
 

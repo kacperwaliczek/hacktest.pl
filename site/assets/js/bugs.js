@@ -1,6 +1,6 @@
 // Polowanie na bugi: co jakiś czas przez ekran przelatuje pikselowy robaczek.
 // Kliknięcie = mały wybuch + punkt. Wyłączone przy "ograniczonym ruchu" w systemie.
-import { store } from './util.js?v=5';
+import { store } from './util.js?v=7';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 

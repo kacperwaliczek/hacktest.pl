@@ -19,11 +19,11 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jersey-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"hacktest.pl · Kacper Waliczek","url":"https://hacktest.pl/","email":"k.waliczek@hacktest.pl","founder":{"@type":"Person","name":"Kacper Waliczek","sameAs":["https://github.com/kacperwaliczek","https://www.linkedin.com/in/kwaliczek/"]},"areaServed":"PL","serviceType":["Testy penetracyjne aplikacji webowych","Testy bezpieczeństwa aplikacji mobilnych","Testy bezpieczeństwa API","Testy bezpieczeństwa AI/LLM","Testy penetracyjne infrastruktury"]}
 </script>
-<script src="assets/js/app.js?v=5" type="module"></script>
+<script src="assets/js/app.js?v=7" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">Przejdź do treści</a>
@@ -61,7 +61,7 @@
       </h1>
       <p class="hero__lead">Pentester z doświadczeniem w testach penetracyjnych aplikacji webowych i mobilnych, systemów AI, API oraz infrastruktury. Wynikiem testów jest raport w języku polskim lub angielskim z opisem podatności, oceną ryzyka i rekomendacjami naprawczymi. Po teście wspieram zespół w usuwaniu podatności i weryfikuję wdrożone poprawki.</p>
       <ul class="hero__chips" aria-label="Zakres usług">
-        <li>Web</li><li>iOS</li><li>Android</li><li>AI / LLM</li><li>API</li><li>Infrastruktura</li>
+        <li data-c="web">Web</li><li data-c="infra">Infrastruktura</li><li data-c="ai">AI / LLM</li><li data-c="api">API</li><li data-c="android">Android</li><li data-c="ios">iOS</li>
       </ul>
       <div class="hero__cta">
         <a href="#kontakt" class="btn btn--yellow" data-open="quote">▶ Zamów wycenę</a>
@@ -85,159 +85,183 @@
 
     <div class="grid grid--3">
       <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="blue">
-        <img class="svc__ico" src="assets/img/ico-web.svg" alt="" width="64" height="64">
-        <h3>Aplikacje webowe</h3>
-        <p>Portale, sklepy internetowe, systemy SaaS i panele administracyjne, z naciskiem na kontrolę dostępu i logikę biznesową.</p>
-        <p class="svc__std">OWASP WSTG · ASVS · Top 10:2025</p>
-        <p class="svc__lbl">Sprawdzam m.in.:</p>
-        <div class="svc__listwrap">
-          <ol class="svc__top">
-            <li><code>A01</code>Broken Access Control</li>
-            <li><code>A02</code>Security Misconfiguration</li>
-            <li><code>A03</code>Software Supply Chain Failures</li>
-            <li><code>A04</code>Cryptographic Failures</li>
-            <li><code>A05</code>Injection</li>
-          </ol>
-          <div class="svc__extra" aria-hidden="true">
-            <ol class="svc__top" start="6">
-              <li><code>A06</code>Insecure Design</li>
-              <li><code>A07</code>Authentication Failures</li>
-              <li><code>A08</code>Software or Data Integrity Failures</li>
-              <li><code>A09</code>Security Logging &amp; Alerting Failures</li>
-              <li><code>A10</code>Mishandling of Exceptional Conditions</li>
-            </ol>
-          </div>
+        <div class="svc__head">
+            <img class="svc__ico" src="assets/img/ico-web.svg" alt="" width="64" height="64">
+            <h3>Aplikacje webowe</h3>
         </div>
-      </article>
-
-      <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="cyan">
-        <img class="svc__ico" src="assets/img/ico-ios.svg" alt="" width="64" height="64">
-        <h3>Aplikacje iOS</h3>
-        <p>Analiza statyczna i dynamiczna aplikacji (IPA) na urządzeniach fizycznych oraz weryfikacja komunikacji z backendem.</p>
-        <p class="svc__std">OWASP MASTG · MASVS · Mobile Top 10:2024</p>
-        <p class="svc__lbl">Sprawdzam m.in.:</p>
-        <div class="svc__listwrap">
-          <ol class="svc__top">
-            <li><code>M1</code>Improper Credential Usage</li>
-            <li><code>M2</code>Inadequate Supply Chain Security</li>
-            <li><code>M3</code>Insecure Authentication / Authorization</li>
-            <li><code>M4</code>Insufficient Input / Output Validation</li>
-            <li><code>M5</code>Insecure Communication</li>
-          </ol>
-          <div class="svc__extra" aria-hidden="true">
-            <ol class="svc__top" start="6">
-              <li><code>M6</code>Inadequate Privacy Controls</li>
-              <li><code>M7</code>Insufficient Binary Protections</li>
-              <li><code>M8</code>Security Misconfiguration</li>
-              <li><code>M9</code>Insecure Data Storage</li>
-              <li><code>M10</code>Insufficient Cryptography</li>
-            </ol>
-          </div>
-        </div>
-      </article>
-
-      <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="lime">
-        <img class="svc__ico" src="assets/img/ico-android.svg" alt="" width="64" height="64">
-        <h3>Aplikacje Android</h3>
-        <p>Dekompilacja APK/AAB, analiza komponentów aplikacji i testy w czasie działania na urządzeniach z rootem oraz emulatorach.</p>
-        <p class="svc__std">OWASP MASTG · MASVS · Mobile Top 10:2024</p>
-        <p class="svc__lbl">Sprawdzam m.in.:</p>
-        <div class="svc__listwrap">
-          <ol class="svc__top">
-            <li><code>M1</code>Improper Credential Usage</li>
-            <li><code>M2</code>Inadequate Supply Chain Security</li>
-            <li><code>M3</code>Insecure Authentication / Authorization</li>
-            <li><code>M4</code>Insufficient Input / Output Validation</li>
-            <li><code>M5</code>Insecure Communication</li>
-          </ol>
-          <div class="svc__extra" aria-hidden="true">
-            <ol class="svc__top" start="6">
-              <li><code>M6</code>Inadequate Privacy Controls</li>
-              <li><code>M7</code>Insufficient Binary Protections</li>
-              <li><code>M8</code>Security Misconfiguration</li>
-              <li><code>M9</code>Insecure Data Storage</li>
-              <li><code>M10</code>Insufficient Cryptography</li>
-            </ol>
-          </div>
-        </div>
-      </article>
-
-      <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="purple">
-        <img class="svc__ico" src="assets/img/ico-ai.svg" alt="" width="64" height="64">
-        <h3>AI / LLM</h3>
-        <p>Chatboty, systemy RAG i agenci z dostępem do narzędzi, danych oraz integracji zewnętrznych.</p>
-        <p class="svc__std">OWASP Top 10 for LLM Applications 2025</p>
-        <p class="svc__lbl">Sprawdzam m.in.:</p>
-        <div class="svc__listwrap">
-          <ol class="svc__top">
-            <li><code>LLM01</code>Prompt Injection</li>
-            <li><code>LLM02</code>Sensitive Information Disclosure</li>
-            <li><code>LLM03</code>Supply Chain</li>
-            <li><code>LLM04</code>Data and Model Poisoning</li>
-            <li><code>LLM05</code>Improper Output Handling</li>
-          </ol>
-          <div class="svc__extra" aria-hidden="true">
-            <ol class="svc__top" start="6">
-              <li><code>LLM06</code>Excessive Agency</li>
-              <li><code>LLM07</code>System Prompt Leakage</li>
-              <li><code>LLM08</code>Vector and Embedding Weaknesses</li>
-              <li><code>LLM09</code>Misinformation</li>
-              <li><code>LLM10</code>Unbounded Consumption</li>
-            </ol>
-          </div>
-        </div>
-      </article>
-
-      <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="orange">
-        <img class="svc__ico" src="assets/img/ico-api.svg" alt="" width="64" height="64">
-        <h3>API</h3>
-        <p>REST, GraphQL, gRPC i SOAP. Testy w oparciu o dokumentację (OpenAPI, Postman) lub w trybie black-box.</p>
-        <p class="svc__std">OWASP WSTG · API Security Top 10:2023</p>
-        <p class="svc__lbl">Sprawdzam m.in.:</p>
-        <div class="svc__listwrap">
-          <ol class="svc__top">
-            <li><code>API1</code>Broken Object Level Authorization</li>
-            <li><code>API2</code>Broken Authentication</li>
-            <li><code>API3</code>Broken Object Property Level Authorization</li>
-            <li><code>API4</code>Unrestricted Resource Consumption</li>
-            <li><code>API5</code>Broken Function Level Authorization</li>
-          </ol>
-          <div class="svc__extra" aria-hidden="true">
-            <ol class="svc__top" start="6">
-              <li><code>API6</code>Unrestricted Access to Sensitive Business Flows</li>
-              <li><code>API7</code>Server Side Request Forgery</li>
-              <li><code>API8</code>Security Misconfiguration</li>
-              <li><code>API9</code>Improper Inventory Management</li>
-              <li><code>API10</code>Unsafe Consumption of APIs</li>
-            </ol>
-          </div>
-        </div>
+        <div class="svc__body"><div class="svc__inner">
+            <p>Portale, sklepy internetowe, systemy SaaS i panele administracyjne, z naciskiem na kontrolę dostępu i logikę biznesową.</p>
+            <p class="svc__std">OWASP WSTG · ASVS · Top 10:2025</p>
+            <p class="svc__lbl">Sprawdzam m.in.:</p>
+            <div class="svc__listwrap">
+              <ol class="svc__top">
+                <li><code>A01</code>Broken Access Control</li>
+                <li><code>A02</code>Security Misconfiguration</li>
+                <li><code>A03</code>Software Supply Chain Failures</li>
+                <li><code>A04</code>Cryptographic Failures</li>
+                <li><code>A05</code>Injection</li>
+              </ol>
+              <div class="svc__extra" aria-hidden="true">
+                <ol class="svc__top" start="6">
+                  <li><code>A06</code>Insecure Design</li>
+                  <li><code>A07</code>Authentication Failures</li>
+                  <li><code>A08</code>Software or Data Integrity Failures</li>
+                  <li><code>A09</code>Security Logging &amp; Alerting Failures</li>
+                  <li><code>A10</code>Mishandling of Exceptional Conditions</li>
+                </ol>
+              </div>
+            </div>
+        </div></div>
       </article>
 
       <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="yellow">
-        <img class="svc__ico" src="assets/img/ico-infra.svg" alt="" width="64" height="64">
-        <h3>Infrastruktura</h3>
-        <p>Testy zewnętrzne i wewnętrzne, Active Directory oraz środowiska chmurowe (AWS, Azure, GCP).</p>
-        <p class="svc__std">OWASP Infrastructure Top 10:2024 · PTES · NIST SP 800-115</p>
-        <p class="svc__lbl">Sprawdzam m.in.:</p>
-        <div class="svc__listwrap">
-          <ol class="svc__top">
-            <li><code>ISR01</code>Outdated Software</li>
-            <li><code>ISR02</code>Insufficient Threat Detection</li>
-            <li><code>ISR03</code>Insecure Configurations</li>
-            <li><code>ISR04</code>Insecure Resource and User Management</li>
-            <li><code>ISR05</code>Insecure Use of Cryptography</li>
-          </ol>
-          <div class="svc__extra" aria-hidden="true">
-            <ol class="svc__top" start="6">
-              <li><code>ISR06</code>Insecure Network Access Management</li>
-              <li><code>ISR07</code>Insecure Authentication Methods and Default Credentials</li>
-              <li><code>ISR08</code>Information Leakage</li>
-              <li><code>ISR09</code>Insecure Access to Resources and Management Components</li>
-              <li><code>ISR10</code>Insufficient Asset Management and Documentation</li>
-            </ol>
-          </div>
+        <div class="svc__head">
+            <img class="svc__ico" src="assets/img/ico-infra.svg" alt="" width="64" height="64">
+            <h3>Infrastruktura</h3>
         </div>
+        <div class="svc__body"><div class="svc__inner">
+            <p>Testy zewnętrzne i wewnętrzne, Active Directory oraz środowiska chmurowe (AWS, Azure, GCP).</p>
+            <p class="svc__std">OWASP Infrastructure Top 10:2024 · PTES · NIST SP 800-115</p>
+            <p class="svc__lbl">Sprawdzam m.in.:</p>
+            <div class="svc__listwrap">
+              <ol class="svc__top">
+                <li><code>ISR01</code>Outdated Software</li>
+                <li><code>ISR02</code>Insufficient Threat Detection</li>
+                <li><code>ISR03</code>Insecure Configurations</li>
+                <li><code>ISR04</code>Insecure Resource and User Management</li>
+                <li><code>ISR05</code>Insecure Use of Cryptography</li>
+              </ol>
+              <div class="svc__extra" aria-hidden="true">
+                <ol class="svc__top" start="6">
+                  <li><code>ISR06</code>Insecure Network Access Management</li>
+                  <li><code>ISR07</code>Insecure Authentication Methods and Default Credentials</li>
+                  <li><code>ISR08</code>Information Leakage</li>
+                  <li><code>ISR09</code>Insecure Access to Resources and Management Components</li>
+                  <li><code>ISR10</code>Insufficient Asset Management and Documentation</li>
+                </ol>
+              </div>
+            </div>
+        </div></div>
+      </article>
+
+      <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="purple">
+        <div class="svc__head">
+            <img class="svc__ico" src="assets/img/ico-ai.svg" alt="" width="64" height="64">
+            <h3>AI / LLM</h3>
+        </div>
+        <div class="svc__body"><div class="svc__inner">
+            <p>Chatboty, systemy RAG i agenci z dostępem do narzędzi, danych oraz integracji zewnętrznych.</p>
+            <p class="svc__std">OWASP Top 10 for LLM Applications 2025</p>
+            <p class="svc__lbl">Sprawdzam m.in.:</p>
+            <div class="svc__listwrap">
+              <ol class="svc__top">
+                <li><code>LLM01</code>Prompt Injection</li>
+                <li><code>LLM02</code>Sensitive Information Disclosure</li>
+                <li><code>LLM03</code>Supply Chain</li>
+                <li><code>LLM04</code>Data and Model Poisoning</li>
+                <li><code>LLM05</code>Improper Output Handling</li>
+              </ol>
+              <div class="svc__extra" aria-hidden="true">
+                <ol class="svc__top" start="6">
+                  <li><code>LLM06</code>Excessive Agency</li>
+                  <li><code>LLM07</code>System Prompt Leakage</li>
+                  <li><code>LLM08</code>Vector and Embedding Weaknesses</li>
+                  <li><code>LLM09</code>Misinformation</li>
+                  <li><code>LLM10</code>Unbounded Consumption</li>
+                </ol>
+              </div>
+            </div>
+        </div></div>
+      </article>
+
+      <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="orange">
+        <div class="svc__head">
+            <img class="svc__ico" src="assets/img/ico-api.svg" alt="" width="64" height="64">
+            <h3>API</h3>
+        </div>
+        <div class="svc__body"><div class="svc__inner">
+            <p>REST, GraphQL, gRPC i SOAP. Testy w oparciu o dokumentację (OpenAPI, Postman) lub w trybie black-box.</p>
+            <p class="svc__std">OWASP WSTG · API Security Top 10:2023</p>
+            <p class="svc__lbl">Sprawdzam m.in.:</p>
+            <div class="svc__listwrap">
+              <ol class="svc__top">
+                <li><code>API1</code>Broken Object Level Authorization</li>
+                <li><code>API2</code>Broken Authentication</li>
+                <li><code>API3</code>Broken Object Property Level Authorization</li>
+                <li><code>API4</code>Unrestricted Resource Consumption</li>
+                <li><code>API5</code>Broken Function Level Authorization</li>
+              </ol>
+              <div class="svc__extra" aria-hidden="true">
+                <ol class="svc__top" start="6">
+                  <li><code>API6</code>Unrestricted Access to Sensitive Business Flows</li>
+                  <li><code>API7</code>Server Side Request Forgery</li>
+                  <li><code>API8</code>Security Misconfiguration</li>
+                  <li><code>API9</code>Improper Inventory Management</li>
+                  <li><code>API10</code>Unsafe Consumption of APIs</li>
+                </ol>
+              </div>
+            </div>
+        </div></div>
+      </article>
+
+      <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="lime">
+        <div class="svc__head">
+            <img class="svc__ico" src="assets/img/ico-android.svg" alt="" width="64" height="64">
+            <h3>Aplikacje Android</h3>
+        </div>
+        <div class="svc__body"><div class="svc__inner">
+            <p>Dekompilacja APK/AAB, analiza komponentów aplikacji i testy w czasie działania na urządzeniach z rootem oraz emulatorach.</p>
+            <p class="svc__std">OWASP MASTG · MASVS · Mobile Top 10:2024</p>
+            <p class="svc__lbl">Sprawdzam m.in.:</p>
+            <div class="svc__listwrap">
+              <ol class="svc__top">
+                <li><code>M1</code>Improper Credential Usage</li>
+                <li><code>M2</code>Inadequate Supply Chain Security</li>
+                <li><code>M3</code>Insecure Authentication / Authorization</li>
+                <li><code>M4</code>Insufficient Input / Output Validation</li>
+                <li><code>M5</code>Insecure Communication</li>
+              </ol>
+              <div class="svc__extra" aria-hidden="true">
+                <ol class="svc__top" start="6">
+                  <li><code>M6</code>Inadequate Privacy Controls</li>
+                  <li><code>M7</code>Insufficient Binary Protections</li>
+                  <li><code>M8</code>Security Misconfiguration</li>
+                  <li><code>M9</code>Insecure Data Storage</li>
+                  <li><code>M10</code>Insufficient Cryptography</li>
+                </ol>
+              </div>
+            </div>
+        </div></div>
+      </article>
+
+      <article tabindex="0" aria-expanded="false" class="card px svc" data-accent="cyan">
+        <div class="svc__head">
+            <img class="svc__ico" src="assets/img/ico-ios.svg" alt="" width="64" height="64">
+            <h3>Aplikacje iOS</h3>
+        </div>
+        <div class="svc__body"><div class="svc__inner">
+            <p>Analiza statyczna i dynamiczna aplikacji (IPA) na urządzeniach fizycznych oraz weryfikacja komunikacji z backendem.</p>
+            <p class="svc__std">OWASP MASTG · MASVS · Mobile Top 10:2024</p>
+            <p class="svc__lbl">Sprawdzam m.in.:</p>
+            <div class="svc__listwrap">
+              <ol class="svc__top">
+                <li><code>M1</code>Improper Credential Usage</li>
+                <li><code>M2</code>Inadequate Supply Chain Security</li>
+                <li><code>M3</code>Insecure Authentication / Authorization</li>
+                <li><code>M4</code>Insufficient Input / Output Validation</li>
+                <li><code>M5</code>Insecure Communication</li>
+              </ol>
+              <div class="svc__extra" aria-hidden="true">
+                <ol class="svc__top" start="6">
+                  <li><code>M6</code>Inadequate Privacy Controls</li>
+                  <li><code>M7</code>Insufficient Binary Protections</li>
+                  <li><code>M8</code>Security Misconfiguration</li>
+                  <li><code>M9</code>Insecure Data Storage</li>
+                  <li><code>M10</code>Insufficient Cryptography</li>
+                </ol>
+              </div>
+            </div>
+        </div></div>
       </article>
     </div>
   </section>
@@ -365,11 +389,11 @@
             <legend>Co mam przetestować? <small>Możesz wybrać kilka.</small></legend>
             <div class="tiles">
               <label class="tile"><input type="checkbox" name="scope" value="web"><span class="tile__in"><img src="assets/img/ico-web.svg" alt=""><b>Aplikacja webowa</b></span></label>
-              <label class="tile"><input type="checkbox" name="scope" value="ios"><span class="tile__in"><img src="assets/img/ico-ios.svg" alt=""><b>Aplikacja iOS</b></span></label>
-              <label class="tile"><input type="checkbox" name="scope" value="android"><span class="tile__in"><img src="assets/img/ico-android.svg" alt=""><b>Aplikacja Android</b></span></label>
+              <label class="tile"><input type="checkbox" name="scope" value="infra"><span class="tile__in"><img src="assets/img/ico-infra.svg" alt=""><b>Infrastruktura</b></span></label>
               <label class="tile"><input type="checkbox" name="scope" value="ai"><span class="tile__in"><img src="assets/img/ico-ai.svg" alt=""><b>AI / LLM</b></span></label>
               <label class="tile"><input type="checkbox" name="scope" value="api"><span class="tile__in"><img src="assets/img/ico-api.svg" alt=""><b>API</b></span></label>
-              <label class="tile"><input type="checkbox" name="scope" value="infra"><span class="tile__in"><img src="assets/img/ico-infra.svg" alt=""><b>Infrastruktura</b></span></label>
+              <label class="tile"><input type="checkbox" name="scope" value="android"><span class="tile__in"><img src="assets/img/ico-android.svg" alt=""><b>Aplikacja Android</b></span></label>
+              <label class="tile"><input type="checkbox" name="scope" value="ios"><span class="tile__in"><img src="assets/img/ico-ios.svg" alt=""><b>Aplikacja iOS</b></span></label>
             </div>
           </fieldset>
 

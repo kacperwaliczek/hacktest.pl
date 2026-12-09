@@ -1,9 +1,9 @@
 // hacktest.pl: główny moduł
-import { $, $$ } from './util.js?v=5';
-import { initFeed } from './feed.js?v=5';
-import { initContent } from './content.js?v=5';
-import { initContact, openTab } from './contact.js?v=5';
-import { initBugs } from './bugs.js?v=5';
+import { $, $$ } from './util.js?v=7';
+import { initFeed } from './feed.js?v=7';
+import { initContent } from './content.js?v=7';
+import { initContact, openTab } from './contact.js?v=7';
+import { initBugs } from './bugs.js?v=7';
 
 async function loadContent() {
   try {
@@ -75,6 +75,7 @@ function konami() {
 function tiles() {
   const cards = $$('.svc');
   let open = null, openY = 0;
+  const compact = matchMedia('(max-width: 640px)'); // telefon: lista rozwija się w miejscu
   const set = (card, on) => {
     card.classList.toggle('is-open', on);
     card.setAttribute('aria-expanded', String(on));
@@ -85,6 +86,13 @@ function tiles() {
     if (open === card) return close();
     close();
     set(card, true); open = card; openY = scrollY;
+    if (compact.matches) {
+      // gdy zwinięcie poprzedniego kafelka przesunęło ten w górę, płynnie pokaż jego nagłówek
+      setTimeout(() => {
+        const top = card.getBoundingClientRect().top;
+        if (top < 80) scrollBy({ top: top - 90, behavior: 'smooth' });
+      }, 400);
+    }
   };
   cards.forEach(card => {
     card.addEventListener('click', e => {
@@ -99,7 +107,7 @@ function tiles() {
   });
   document.addEventListener('click', close);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  addEventListener('scroll', () => { if (open && Math.abs(scrollY - openY) > 160) close(); }, { passive: true });
+  addEventListener('scroll', () => { if (open && !compact.matches && Math.abs(scrollY - openY) > 160) close(); }, { passive: true });
 }
 
 async function init() {
